@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "Example single-flow",
+  "tools": ["claude", "cursor", "grok"],
+  "branches": { "production": "main", "integration": null },
+  "ci": { "requiredChecks": ["quality / quality"] },
+  "jira": null,
+  "mcp": { "servers": ["supabase"] },
+  "ec2": {
+    "region": "eu-central-1",
+    "localTargetsFile": ".agent-tooling/ec2-targets.local.json",
+    "targets": { "prod": { "tier": "prod", "local": true } }
+  },
+  "hooks": { "cursor": { "afterFileEdit": [{ "command": "uv run python .cursor/hooks/after_file_edit.py" }] } },
+  "skills": { "exclude": ["triage", "to-issues"] },
+  "checks": {
+    "packages": {
+      "python": {
+        "label": "Python",
+        "quick": ["uv run python scripts/check.py --fast <paths>"],
+        "verify": ["uv run python scripts/check.py --medium"],
+        "prePush": ["uv run python scripts/check.py --changed"],
+        "note": "Report the checks as passing only if --medium succeeded."
+      }
+    },
+    "full": ["uv run python scripts/check.py --full"],
+    "run": { "command": "uv run python -m jobs.<name>.flow", "note": "A local run writes to the shared tracking database: run one only when the task needs it." }
+  }
+}

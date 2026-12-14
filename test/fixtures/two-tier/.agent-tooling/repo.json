@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "Example two-tier",
+  "tools": ["claude", "cursor", "grok"],
+  "branches": { "production": "main", "integration": "Dev" },
+  "ci": { "requiredChecks": ["ci"] },
+  "jira": { "projectKey": "EX", "bugIssueType": "Bug", "epics": [{ "key": "EX-1", "name": "App" }, { "key": "EX-2", "name": "Other" }] },
+  "mcp": { "servers": ["supabase", "chrome-devtools", "atlassian"] },
+  "ec2": {
+    "region": "eu-west-1",
+    "targets": {
+      "prod": { "tier": "prod", "name": "example-prod", "filters": ["Name=tag:Name,Values=example-prod"] },
+      "staging": { "tier": "staging", "name": "example-staging", "filters": ["Name=tag:Name,Values=example-staging"] }
+    }
+  },
+  "secrets": [{ "name": "example-app", "store": "AWS Secrets Manager (eu-west-1)", "purpose": "the email provider key" }],
+  "scripts": [{ "name": "Email preview", "command": "npx tsx packages/api/scripts/preview-email.ts --to <address>", "purpose": "sends one email preview to an address" }],
+  "claude": { "settings": { "worktree": { "bgIsolation": "none" } } },
+  "checks": {
+    "packages": {
+      "shared": {
+        "paths": ["packages/shared/"],
+        "verify": ["npm run build --workspace=packages/shared", "npm run lint --workspace=packages/shared"],
+        "note": "Build it first whenever it changed: the other packages read its dist/."
+      },
+      "api": {
+        "label": "API",
+        "paths": ["packages/api/"],
+        "needs": ["shared"],
+        "quick": ["npx tsc --noEmit -p packages/api/tsconfig.json"],
+        "verify": ["npx tsc --noEmit -p packages/api/tsconfig.json", { "run": "npx vitest run <paths>", "cwd": "packages/api" }]
+      },
+      "web": {
+        "label": "Web app",
+        "paths": ["packages/web/"],
+        "needs": ["shared", "api"],
+        "cwd": "packages/web",
+        "quick": ["npm run type-check"],
+        "verify": ["npm run validate", { "run": "npx jest <paths>", "cwd": "." }]
+      }
+    },
+    "always": ["npm run format:check"],
+    "full": ["npm run build"],
+    "run": { "command": "npm run dev", "note": "api :3001, web :8080." }
+  },
+  "workflow": { "passes": ["shared types", "API", "web app", "tests"] }
+}

@@ -1,0 +1,7 @@
+---
+description: Naming in the API package.
+globs: packages/api/**/*.{ts,js}, packages/api/README.md
+alwaysApply: false
+---
+
+Route handlers are named after the resource they serve.

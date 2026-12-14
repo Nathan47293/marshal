@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching,storage"
+    },
+    "chrome-devtools": {
+      "command": "node",
+      "args": [
+        ".claude/scripts/run-npx.js",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    }
+  }
+}

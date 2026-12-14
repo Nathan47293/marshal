@@ -1,0 +1,11 @@
+---
+description: Layer boundaries between the API and the web app.
+globs:
+  - packages/api/**
+  - "packages/web/src/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Layer boundaries
+
+The web app reaches the API only through its client package.

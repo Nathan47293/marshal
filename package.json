@@ -1,0 +1,13 @@
+{
+  "name": "marshal",
+  "private": true,
+  "description": "One ruleset that keeps Claude Code, Cursor and Grok Build under one commander agent: guards, parallel worktree runs, reviews and shipping, rendered into each tool's files and checked in CI.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "golden:update": "node -e \"process.env.UPDATE_GOLDEN='1'; require('./test/golden.test.js')\""
+  }
+}

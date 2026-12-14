@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
+    "CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS": "900000"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__supabase__search_docs",
+      "mcp__claude_ai_Supabase__search_docs",
+      "mcp__Supabase__search_docs",
+      "mcp__supabase__list_organizations",
+      "mcp__claude_ai_Supabase__list_organizations",
+      "mcp__Supabase__list_organizations",
+      "mcp__supabase__get_organization",
+      "mcp__claude_ai_Supabase__get_organization",
+      "mcp__Supabase__get_organization",
+      "mcp__supabase__list_projects",
+      "mcp__claude_ai_Supabase__list_projects",
+      "mcp__Supabase__list_projects",
+      "mcp__supabase__get_project",
+      "mcp__claude_ai_Supabase__get_project",
+      "mcp__Supabase__get_project",
+      "mcp__supabase__get_cost",
+      "mcp__claude_ai_Supabase__get_cost",
+      "mcp__Supabase__get_cost",
+      "mcp__supabase__list_tables",
+      "mcp__claude_ai_Supabase__list_tables",
+      "mcp__Supabase__list_tables",
+      "mcp__supabase__list_extensions",
+      "mcp__claude_ai_Supabase__list_extensions",
+      "mcp__Supabase__list_extensions",
+      "mcp__supabase__list_migrations",
+      "mcp__claude_ai_Supabase__list_migrations",
+      "mcp__Supabase__list_migrations",
+      "mcp__supabase__get_advisors",
+      "mcp__claude_ai_Supabase__get_advisors",
+      "mcp__Supabase__get_advisors",
+      "mcp__supabase__query_logs",
+      "mcp__claude_ai_Supabase__query_logs",
+      "mcp__Supabase__query_logs",
+      "mcp__supabase__get_project_url",
+      "mcp__claude_ai_Supabase__get_project_url",
+      "mcp__Supabase__get_project_url",
+      "mcp__supabase__get_publishable_keys",
+      "mcp__claude_ai_Supabase__get_publishable_keys",
+      "mcp__Supabase__get_publishable_keys",
+      "mcp__supabase__generate_typescript_types",
+      "mcp__claude_ai_Supabase__generate_typescript_types",
+      "mcp__Supabase__generate_typescript_types",
+      "mcp__supabase__list_edge_functions",
+      "mcp__claude_ai_Supabase__list_edge_functions",
+      "mcp__Supabase__list_edge_functions",
+      "mcp__supabase__get_edge_function",
+      "mcp__claude_ai_Supabase__get_edge_function",
+      "mcp__Supabase__get_edge_function",
+      "mcp__supabase__list_branches",
+      "mcp__claude_ai_Supabase__list_branches",
+      "mcp__Supabase__list_branches",
+      "mcp__supabase__list_storage_buckets",
+      "mcp__claude_ai_Supabase__list_storage_buckets",
+      "mcp__Supabase__list_storage_buckets",
+      "mcp__supabase__get_storage_config",
+      "mcp__claude_ai_Supabase__get_storage_config",
+      "mcp__Supabase__get_storage_config",
+      "mcp__supabase__list_notebooks",
+      "mcp__claude_ai_Supabase__list_notebooks",
+      "mcp__Supabase__list_notebooks",
+      "mcp__supabase__get_notebook",
+      "mcp__claude_ai_Supabase__get_notebook",
+      "mcp__Supabase__get_notebook",
+      "mcp__supabase__execute_sql",
+      "mcp__claude_ai_Supabase__execute_sql",
+      "mcp__Supabase__execute_sql",
+      "mcp__supabase__apply_migration",
+      "mcp__claude_ai_Supabase__apply_migration",
+      "mcp__Supabase__apply_migration",
+      "mcp__supabase__create_notebook",
+      "mcp__claude_ai_Supabase__create_notebook",
+      "mcp__Supabase__create_notebook",
+      "Bash(node .claude/scripts/ssm-run.js --read:*)",
+      "PowerShell(node .claude/scripts/ssm-run.js --read:*)",
+      "Bash(git add:*)",
+      "PowerShell(git add:*)",
+      "Bash(git commit:*)",
+      "PowerShell(git commit:*)",
+      "Bash(git push:*)",
+      "PowerShell(git push:*)",
+      "Bash(gh pr create:*)",
+      "PowerShell(gh pr create:*)",
+      "Bash(gh pr merge:*)",
+      "PowerShell(gh pr merge:*)",
+      "Bash(node .agent-tooling/sync.js check:*)",
+      "PowerShell(node .agent-tooling/sync.js check:*)",
+      "Bash(node .agent-tooling/sync.js render:*)",
+      "PowerShell(node .agent-tooling/sync.js render:*)",
+      "Bash(node .agent-tooling/sync.js doctor:*)",
+      "PowerShell(node .agent-tooling/sync.js doctor:*)",
+      "Bash(node .claude/hooks/run-tests.js:*)",
+      "PowerShell(node .claude/hooks/run-tests.js:*)",
+      "Bash(node .claude/scripts/coderabbit-prompt.js:*)",
+      "PowerShell(node .claude/scripts/coderabbit-prompt.js:*)",
+      "Bash(node .claude/scripts/worktree.js:*)",
+      "PowerShell(node .claude/scripts/worktree.js:*)",
+      "Bash(node .claude/hooks/lib/features.js:*)",
+      "PowerShell(node .claude/hooks/lib/features.js:*)",
+      "Bash(gh pr view:*)",
+      "PowerShell(gh pr view:*)",
+      "Bash(gh pr checks:*)",
+      "PowerShell(gh pr checks:*)",
+      "Bash(gh pr list:*)",
+      "PowerShell(gh pr list:*)",
+      "mcp__claude-code-remote__send_message",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__list_events",
+      "mcp__claude-code-remote__get_event",
+      "mcp__github__pull_request_read",
+      "Edit(/.agent-tooling/handoff/**)"
+    ],
+    "ask": [
+      "Bash(node .claude/scripts/ssm-run.js prod:*)",
+      "PowerShell(node .claude/scripts/ssm-run.js prod:*)",
+      "Bash(aws ssm send-command:*)",
+      "PowerShell(aws ssm send-command:*)",
+      "Bash(aws ssm start-session:*)",
+      "PowerShell(aws ssm start-session:*)"
+    ],
+    "deny": [
+      "Skill(init)",
+      "Read(~/.agent-tooling/**)",
+      "Edit(~/.agent-tooling/**)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false,
+  "autoCompactWindow": 583000,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*__(execute_sql|apply_migration|create_notebook|deploy_edge_function|create_branch|delete_branch|merge_branch|reset_branch|rebase_branch|create_project|pause_project|restore_project|update_storage_config|confirm_cost|run_notebook|delete_notebook|create_edge_function_secret)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-destructive-sql.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": ".*__(createJiraIssue|editJiraIssue|transitionJiraIssue|addCommentToJiraIssue|addOrEditJiraIssueComment|executeDestructive|executeWrite)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-jira-create.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-pr-sync.js\"",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "ExitWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__send_later",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__create_trigger",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__update_trigger",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__fire_trigger",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-git-policy.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/context-autopilot.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|.*__(transitionJiraIssue|addCommentToJiraIssue|addOrEditJiraIssueComment|editJiraIssue|createJiraIssue|searchJiraIssuesUsingJql|executeWrite)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/jira-milestones.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/context-autopilot.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/jira-milestones.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/confirm-ask.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/context-autopilot.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/context-autopilot.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/context-autopilot.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-installs.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-role.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-open-tasks.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

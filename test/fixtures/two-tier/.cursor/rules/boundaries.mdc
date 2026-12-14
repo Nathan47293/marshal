@@ -1,0 +1,8 @@
+---
+description: Monorepo layer boundaries (always apply).
+globs:
+  - packages/**
+alwaysApply: true
+---
+
+Each package keeps to its own layer.

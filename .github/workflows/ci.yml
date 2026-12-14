@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every suite but the mutation suite: the generator's own (golden outputs, end-to-end sync, the
+  # workflow script) and every asset suite, as test/run.js runs them. On Linux; the Windows coverage
+  # (shells, paths, line endings, npx.cmd) comes from running every suite on a Windows machine
+  # before each push.
+  suites:
+    name: suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The suites must pass on the detached merge checkout a pull_request gets, with no origin
+      # credentials: that is the environment consumer repos run them in, and it once broke them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Tests (generator, golden outputs, the workflow script, every guard and helper suite)
+        shell: bash
+        # A runner that runs jobs as root ignores file permissions, so a test that makes a folder
+        # read-only for git to fail on cannot work there. The suites run as an ordinary user, as on a
+        # developer's machine.
+        run: |
+          as_user() { if [ "$(id -u)" = 0 ]; then id ci >/dev/null 2>&1 || useradd -m ci; chown -R ci "$GITHUB_WORKSPACE"; runuser -u ci -- env HOME=/home/ci PATH="$PATH" "$@"; else "$@"; fi; }
+          as_user bash -c '
+            failed=0
+            for f in test/*.test.js; do
+              case "$f" in test/mutation.test.js) continue ;; esac
+              echo "::group::$f"
+              node "$f" || { echo "FAIL  $f"; failed=1; }
+              echo "::endgroup::"
+            done
+            node assets/.claude/hooks/run-tests.js || failed=1
+            exit "$failed"
+          '
+
+  # The mutation suite in three parts, beside the other suites: whole, it takes about 20 minutes, which
+  # every review round would wait for. Two parts at a time, to stay light on shared runners.
+  mutation:
+    name: mutation (${{ matrix.shard }}/3)
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Mutation suite, part ${{ matrix.shard }} of 3
+        shell: bash
+        env:
+          MUTATION_SHARD: ${{ matrix.shard }}/3
+        # As an ordinary user, like the suites job above: root would let mutants of the read-only
+        # folder case survive.
+        run: |
+          as_user() { if [ "$(id -u)" = 0 ]; then id ci >/dev/null 2>&1 || useradd -m ci; chown -R ci "$GITHUB_WORKSPACE"; runuser -u ci -- env HOME=/home/ci PATH="$PATH" "$@"; else "$@"; fi; }
+          as_user env MUTATION_SHARD="$MUTATION_SHARD" node test/mutation.test.js
+
+  # The single required check, so branch protection names one job whatever the matrix becomes.
+  ci:
+    needs: [suites, mutation]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All test jobs passed
+        env:
+          SUITES: ${{ needs.suites.result }}
+          MUTATION: ${{ needs.mutation.result }}
+        run: test "$SUITES" = success && test "$MUTATION" = success

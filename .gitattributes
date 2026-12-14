@@ -1,0 +1,3 @@
+# Everything here is LF on every OS: generated output is compared byte for byte (minus CR) with the
+# golden copies and the consumer repos' lock files.
+* text=auto eol=lf

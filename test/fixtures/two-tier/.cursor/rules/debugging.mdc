@@ -1,0 +1,6 @@
+---
+description: Short debugging workflow. Cursor applies it when the agent judges it relevant.
+alwaysApply: false
+---
+
+Reproduce first, then read the logs, then fix the root cause.
