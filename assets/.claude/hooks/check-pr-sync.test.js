@@ -532,7 +532,7 @@ try {
   check(got.decision === 'deny' && got.reason.includes('unpushed'), `fixture: unpushed commits deny (got ${JSON.stringify(got)})`);
   got = decide('gh pr create -R example-org/example --base main', 'claude', inWork);
   check(got.decision === 'deny' && got.reason.includes('unpushed'), `fixture: with --repo naming this repository the normal checks still run (got ${JSON.stringify(got)})`);
-  // A push in the same command has not run yet (EX-766 GD-4): the deny says to run each step alone.
+  // A push in the same command has not run yet (GD-4): the deny says to run each step alone.
   got = decide('git push origin feat; gh pr create --base main --body-file body.md', 'claude', inWork);
   check(got.decision === 'deny' && got.reason.includes('unpushed') && got.reason.includes('run each step as its own command'), `fixture: an unpushed deny says to run each step as its own command (got ${JSON.stringify(got)})`);
   // ...unless it is a push of the head joined by `&&` right before the create, which runs the create

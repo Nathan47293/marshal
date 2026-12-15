@@ -475,8 +475,8 @@ mistakes, not sabotage.
   plan file's sha256 and checks that every task id appears in the approved plan, but not the brief
   each task carries. Each lead's prompt names the approved plan file, the authority a brief is read
   against.
-- **Jira edits, transitions and comments are not judged.** They run without a prompt (the
-  developer's yes, 2026-11-11), and the Jira create guard judges creates only, so an edit could clear
+- **Jira edits, transitions and comments are not judged.** They run without a prompt, and
+  the Jira create guard judges creates only, so an edit could clear
   what it checked on the create (the assignee, the epic, a title naming the assignee) or move someone
   else's issue, and the connector's comment tool can rewrite an existing comment (given its id) or,
   on a service desk, post one customers see.
@@ -646,7 +646,7 @@ A hand edit is fixed upstream and re-synced, never in place.
   "ci": { "requiredChecks": ["ci"] },       // must be green before an agent may merge; optional, none by default
   "jira": {                                  // or null; reviewStatus, onHoldStatus (the board's on-hold status, e.g. "Pending") and site (https://<name>.atlassian.net, for jira.js) optional
     "projectKey": "EX", "bugIssueType": "Bug",
-    "epics": [{ "key": "EX-1", "name": "App" }, { "key": "EX-2", "name": "Other" }],   // every new task or story goes under one
+    "epics": [{ "key": "EX-1", "name": "Platform" }, { "key": "EX-2", "name": "Payments" }],   // every new task or story goes under one
     "sprintField": "customfield_10020"     // the sprint field: every new task or story joins the active sprint
   },
   "productionWorkflows": ["deploy-production.yml", "rollback.yml"],   // optional: starting one asks (see below)
@@ -750,8 +750,8 @@ Cursor, by a one-time code); any other tier runs unasked. A command is stopped o
 120 s, or after `--wait <seconds>` (up to 400) given right after the target:
 `node .claude/scripts/ssm-run.js staging --wait 300 "<command>"`.
 
-A read-only check runs unasked on any target, production included, in Claude Code and Cursor (the
-developer's yes, 2026-11-11; Grok still asks, since no guard ties `--read` to the synced script there): `node .claude/scripts/ssm-run.js --read <target> [--wait <seconds>] "<check>"`.
+A read-only check runs unasked on any target, production included, in Claude Code and Cursor (Grok
+still asks, since no guard ties `--read` to the synced script there): `node .claude/scripts/ssm-run.js --read <target> [--wait <seconds>] "<check>"`.
 The script is the boundary. Before it reads the targets or reaches AWS, it splits the check into
 words with no shell, refuses any shell syntax at all, and sends only one of these exact forms: `docker ps`
 (`-a`, `--all`, `--no-trunc`), `docker logs [--tail <n>] [--since <10m or an ISO time>] [-t|--timestamps]

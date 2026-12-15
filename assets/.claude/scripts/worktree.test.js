@@ -454,7 +454,7 @@ const PARTS = {
     fs.copyFileSync(path.join(dir, 'data', 'expected-v31.json'), path.join(work, 'data', 'expected-v31.json'));
 
     // A broken repo.json: which files are rebuildable and which branches last is unknown, so remove
-    // refuses rather than judging on the defaults (CodeRabbit, PR #1 round 1).
+    // refuses rather than judging on the defaults (a CodeRabbit review).
     const repoJson = path.join(work, '.agent-tooling', 'repo.json');
     const goodConfig = fs.readFileSync(repoJson, 'utf8');
     fs.writeFileSync(repoJson, '{ not json');
@@ -463,7 +463,7 @@ const PARTS = {
     fs.writeFileSync(repoJson, goodConfig);
 
     // The content comparison behind "already in the main checkout": streamed, stopping at the first
-    // difference, within a byte budget (CodeRabbit, PR #1 round 1: it read whole files into memory).
+    // difference, within a byte budget (a CodeRabbit review: it read whole files into memory).
     const files = require(path.join(LIB, 'worktree-files.js'));
     const big = Buffer.alloc(3 * 1024 * 1024 + 5, 7);
     const fa = path.join(tmp, 'same-a.bin');

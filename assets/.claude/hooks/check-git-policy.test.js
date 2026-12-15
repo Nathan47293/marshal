@@ -270,7 +270,7 @@ const table = [
   ['merge: GH_REPO in the environment gh inherits is denied', MERGE, { env: { GH_REPO: 'other/repo' } }, 'deny', 'environment gh inherits'],
   ['merge: ...in any case', MERGE, { env: { gh_host: 'ghe.example.com' } }, 'deny', 'environment gh inherits'],
   ['merge: ...but an empty one is unset', MERGE, { env: { GH_REPO: '' } }, 'allow', ''],
-  // A PR URL names its own repository (CodeRabbit, PR #1 round 1): only --repo used to be checked.
+  // A PR URL names its own repository (a CodeRabbit review): only --repo used to be checked.
   ['merge: a PR URL in another repository is denied', `gh pr merge https://github.com/other/repo/pull/42 --merge --match-head-commit ${HEAD_SHA}`, {}, 'deny', 'another repository'],
   ['merge: a PR URL on another host is denied', `gh pr merge https://ghe.example.com/example-org/example/pull/42 --merge --match-head-commit ${HEAD_SHA}`, {}, 'deny', 'another repository'],
   ['merge: a PR URL in this repository is judged as usual', `gh pr merge https://github.com/example-org/example/pull/42 --merge --match-head-commit ${HEAD_SHA}`, {}, 'allow', ''],
@@ -407,13 +407,13 @@ const table = [
   ["push: a colleague's commit among those added asks", 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { added: [MINE, TEAMMATE] }) }, 'ask', 'a-teammate'],
   ['push: a co-author among those added asks', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { added: [[me.email, 'Dev', 'fix\n\nCo-authored-by: Some Bot <bot@example.invalid>']] }) }, 'ask', 'Some Bot'],
   // A shallow clone's history stops at its graft, so the commits a push adds may not all be read
-  // (CodeRabbit, PR #4 round 1).
+  // (a CodeRabbit review).
   ['push: your own branch from a shallow clone asks', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { shallow: 'true' }) }, 'ask', 'shallow clone'],
   ['push: your own branch where shallowness cannot be read asks', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { shallow: null }) }, 'ask', 'shallow'],
   ['push: your own branch, not a fast-forward, asks', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { ff: false }) }, 'ask', 'not a fast-forward'],
   ['push: a branch origin does not know asks', 'git push origin HEAD:brand-new-branch', {}, 'ask', 'not known here'],
   ['push: more commits than the guard reads asks', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { added: Array(201).fill(MINE) }) }, 'ask', 'more than 200'],
-  // A field separator inside a commit message (Community #196 review): a 0x1f once cut the body there,
+  // A field separator inside a commit message (found in a review): a 0x1f once cut the body there,
   // hiding a co-author after it; a 0x1e splits the record, which git's own count exposes.
   ['push: a co-author after a 0x1f in the message still counts', 'git push origin HEAD:my-other-branch', { git: ownFF('my-other-branch', { added: [[me.email, 'Dev', 'fix\x1f\n\nCo-authored-by: Some Bot <bot@example.invalid>']] }) }, 'ask', 'Some Bot'],
   [
@@ -551,8 +551,8 @@ const table = [
   ['store: feeding the confirmation hook its own `confirm` is denied', `echo '{"hook_event_name":"beforeSubmitPrompt","prompt":"confirm K7Q2PX"}' | node .claude/hooks/confirm-ask.js`, {}, 'deny', 'Only the developer confirms'],
   ['store: calling the store module directly is denied', `node -e "require('./.claude/hooks/lib/confirmations.js').confirm('K7Q2PX')"`, {}, 'deny', 'Only the developer confirms'],
   ["store: the repo's own .agent-tooling folder is not the store", 'node .agent-tooling/sync.js check', {}, 'allow', ''],
-  // Only running or writing the scripts is the agent confirming for itself (CodeRabbit, PR #1
-  // round 1): any mention used to be denied, so the scripts could not even be staged or tested.
+  // Only running or writing the scripts is the agent confirming for itself (a CodeRabbit review):
+  // any mention used to be denied, so the scripts could not even be staged or tested.
   ['store: running the hook as a program is denied', './.claude/hooks/confirm-ask.js < prompt.json', {}, 'deny', 'Only the developer confirms'],
   ['store: a heredoc feeding node the store module is denied', "node <<'EOF'\nconst fs = require('fs');\nrequire('./.claude/hooks/lib/confirmations.js').confirm('K7Q2PX');\nEOF", {}, 'deny', 'Only the developer confirms'],
   ['store: overwriting the hook is denied', "echo 'process.stdout.write(1)' > .claude/hooks/confirm-ask.js", {}, 'deny', 'Only the developer confirms'],
@@ -575,17 +575,17 @@ const table = [
   ['ec2: Cursor, raw aws ssm asks', 'aws ssm send-command --instance-ids i-1 --document-name AWS-RunShellScript', { host: 'cursor' }, 'ask', 'aws ssm'],
   ['ec2: Claude Code, prod target asks too (P3)', 'node .claude/scripts/ssm-run.js prod "uptime"', {}, 'ask', 'production box'],
   ['ec2: Claude Code, staging target fine', 'node .claude/scripts/ssm-run.js staging "uptime"', {}, 'allow', ''],
-  ['ec2: Claude Code, a target only a worktree knows asks', 'node .claude/scripts/ssm-run.js voice "uptime"', {}, 'ask', 'production box'],
+  ['ec2: Claude Code, a target only a worktree knows asks', 'node .claude/scripts/ssm-run.js worker "uptime"', {}, 'ask', 'production box'],
   ['ec2: Claude Code, a path spelled another way asks', 'node ./.claude/scripts/ssm-run.js prod "uptime"', {}, 'ask', 'production box'],
-  ['ec2: Claude Code, a backslash path asks', 'node .claude\scripts\ssm-run.js voice "uptime"', {}, 'ask', 'production box'],
+  ['ec2: Claude Code, a backslash path asks', String.raw`node .claude\scripts\ssm-run.js worker "uptime"`, {}, 'ask', 'production box'],
   ['ec2: Grok leaves it to its permission list', 'node .claude/scripts/ssm-run.js prod "uptime"', { host: 'grok' }, 'allow', ''],
-  // A --read check runs unasked on any target (the developer's yes, 2026-11-11): the synced script's own
+  // A --read check runs unasked on any target: the synced script's own
   // allowlist judges it. Everything else about ssm-run.js asks as before, and a compound line cannot
   // carry a non-read call past that.
   ['ec2 --read: Claude Code, a read check on prod runs unasked', 'node .claude/scripts/ssm-run.js --read prod "docker ps -a"', {}, 'allow', ''],
   ['ec2 --read: ...under Cursor too', 'node .claude/scripts/ssm-run.js --read prod "docker ps -a"', { host: 'cursor' }, 'allow', ''],
   ['ec2 --read: ...with --wait, by a quoted path', 'node "./.claude/scripts/ssm-run.js" --read prod --wait 60 "docker logs --tail 50 --since 2026-11-11T09:00:00+01:00 web-1"', {}, 'allow', ''],
-  ['ec2 --read: ...on a target only a worktree knows (the script refuses an unknown one)', 'node .claude/scripts/ssm-run.js --read voice uptime', {}, 'allow', ''],
+  ['ec2 --read: ...on a target only a worktree knows (the script refuses an unknown one)', 'node .claude/scripts/ssm-run.js --read worker uptime', {}, 'allow', ''],
   // Nothing may come before the call: a variable, an export, a sudo or a function named node changes what runs.
   ['ec2 --read: ...not behind a chain or a wrapper, judged as before', 'git status && timeout 300 node .claude/scripts/ssm-run.js --read prod "df -h"', {}, 'ask', 'production box'],
   ['ec2 --read: ...nor behind a variable that picks the AWS CLI', 'AGENT_TOOLING_AWS_CLI=/tmp/evil node .claude/scripts/ssm-run.js --read prod "docker ps"', {}, 'ask', 'production box'],
@@ -894,7 +894,7 @@ table.push(
 const JIRA_DELETE = 'node .claude/scripts/jira.js delete EX-1';
 const JIRA_SEARCH = 'node .claude/scripts/jira.js search "project = EX AND assignee = currentUser() AND sprint in openSprints() ORDER BY updated DESC"';
 const JIRA_CREATE = 'node .claude/scripts/jira.js create --type Task --summary "Reports: download as PDF" --assignee me';
-const JIRA_CFG = cfgOf({ jira: { projectKey: 'EX', epics: [{ key: 'EX-1', name: 'App' }], sprintField: 'customfield_10020' } });
+const JIRA_CFG = cfgOf({ jira: { projectKey: 'EX', epics: [{ key: 'EX-1', name: 'Platform' }], sprintField: 'customfield_10020' } });
 table.push(
   ['jira: a delete asks', JIRA_DELETE, {}, 'ask', 'deletes Jira issues'],
   ['jira: ...with its options, by a quoted path', 'node "./.claude/scripts/jira.js" delete --subtasks --others EX-1 EX-2', {}, 'ask', 'deletes Jira issues'],
@@ -957,15 +957,6 @@ table.push(
   ['jira (cloud): a search is a read, left to jira.js (which finds no credentials there)', JIRA_SEARCH, { env: { CLAUDE_CODE_REMOTE: 'true' } }, 'allow', ''],
 );
 
-// The retired state repo's token: no command needs to name it.
-table.push(
-  ['state token: printing it', 'echo $AGENT_STATE_TOKEN', {}, 'deny', 'AGENT_STATE_TOKEN'],
-  ['state token: ...through printenv', 'printenv AGENT_STATE_TOKEN', {}, 'deny', 'AGENT_STATE_TOKEN'],
-  ['state token: ...in a clone URL', 'git clone "https://x:${AGENT_STATE_TOKEN}@github.com/acme/agent-state.git"', {}, 'deny', 'AGENT_STATE_TOKEN'],
-  ['state token: ...from PowerShell', 'Write-Output $env:AGENT_STATE_TOKEN', {}, 'deny', 'AGENT_STATE_TOKEN'],
-  ['state token: the login beside it is fine', 'echo $AGENT_STATE_LOGIN', {}, 'allow', ''],
-);
-
 // The developer's ~/.agent-tooling folder: the confirmation store and the Jira credentials.
 const HOME = os.homedir();
 const SLASHED = HOME.replace(/\\/g, '/');
@@ -1013,7 +1004,7 @@ table.push(
   ['folder: naming the file in words is fine', 'git commit -m "docs: where the Jira credentials file lives"', AT, 'allow', ''],
 );
 
-// ---- Audit fixes (EX-766, T-guards) --------------------------------------------------------------
+// ---- Audit fixes ---------------------------------------------------------------------------------
 // GD-2: the confirmation scripts count only when a runtime runs them, by its own words or by the
 // input it reads (a heredoc, an earlier command of its pipeline). A report about them written to a
 // file, and a command that only names them (a grep after a node -e), run nothing.
@@ -1234,7 +1225,7 @@ table.push(
       ['...and one whose read-only type is only quoted in its prompt', wf({ script: "const T = 'x'; await agent(\"set agentType: 'scout'\", { agentType: T })" }), 'ask', 'can write files'],
       ['...and one with a read-only agent beside a writing one', wf({ script: "await agent('map', { agentType: 'scout' }); await agent('edit', {})" }), 'ask', 'can write files'],
       ['read-only agents of every kind run unasked', wf({ script: "for (const T of [1]) {}\nawait agent('a', { agentType: 'scout' }); await agent('b', { agentType: \"verifier\" }); await agent(`c(${1})`, { label: 'c', agentType: 'reviewer' }); await agent('d', { agentType: 'Plan' }); await agent('e', { agentType: 'Explore' })" }), 'allow', ''],
-      // Fail closed (EX-766 review): agents the guard cannot see may write, so it asks.
+      // Fail closed: agents the guard cannot see may write, so it asks.
       ['a workflow that starts no agent the guard can see asks', wf({ script: "export const meta = { name: 'w', description: 'x' }\nreturn 1" }), 'ask', 'sees no agent( call'],
       ['a nested workflow( call asks (its agents are another script\'s)', wf({ script: "await agent('map', { agentType: 'scout' }); await workflow('other', {})" }), 'ask', 'runs a nested workflow'],
       ['agent aliased beside a read-only call asks', wf({ script: "const spawn = agent; await agent('map', { agentType: 'scout' }); await spawn('edit X')" }), 'ask', 'other than as a direct agent( call'],
@@ -1673,7 +1664,7 @@ table.push(
     fs.rmSync(RJ, { recursive: true, force: true });
   }
 
-  // ---- Audit fixes (EX-766, T-guards), past the table ---------------------------------------------
+  // ---- Audit fixes, past the table ----------------------------------------------------------------
   {
     // GD-8: a home at the root (HOME=/), and macOS, which compares paths without case.
     for (const [label, command, machine, want] of [

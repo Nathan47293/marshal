@@ -18,10 +18,10 @@
 // git-policy guard asks for it by a one-time code). So the alias stays the first argument and a
 // raw instance id is refused: it would dodge the gate.
 //
-// `--read`, the one word allowed before the alias, runs unasked on any target, production included
-// (the developer's yes, 2026-11-11: read-only checks on production are fine). What makes that safe
-// is READ_FORMS below, enforced here before anything is sent: the guards trust this script to refuse
-// every command that is not one of its fixed read-only checks.
+// `--read`, the one word allowed before the alias, runs unasked on any target, production included:
+// read-only checks on production are fine. What makes that safe is READ_FORMS below, enforced here
+// before anything is sent: the guards trust this script to refuse every command that is not one of
+// its fixed read-only checks.
 //
 // How an alias becomes an instance, in repo.json `ec2.targets.<alias>`:
 //   { "tier": "prod" | "staging" | ..., "name": "...", "filters": ["Name=tag:Name,Values=..."] }

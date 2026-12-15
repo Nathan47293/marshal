@@ -88,21 +88,21 @@ try {
     ["Cursor with no hook to read the developer's confirm", ['.cursor/hooks.json'], 'confirm-ask.js', 'confirm-ask-missing.js'],
     ["a confirmation hook that can block the developer's message", ['.cursor/hooks.json'], '"command": "node .claude/hooks/confirm-ask.js",', '"command": "node .claude/hooks/confirm-ask.js", "failClosed": true,'],
     ['handlers that differ between the two files Grok reads', ['.grok/hooks/agent-tooling.json'], 'check-pr-sync.js\\"', 'check-pr-sync.js\\" '],
-    // The context autopilot (PR 2).
+    // The context autopilot.
     ['an autopilot that hears only some tool output', ['.claude/settings.json'], '"matcher": "*"', '"matcher": "Read"'],
     ["a window that opens Claude Code's attempts away from the range", ['.claude/settings.json'], '"autoCompactWindow": 583000', '"autoCompactWindow": 1000000'],
     ['a handoff note behind a permission prompt', ['.claude/settings.json'], '"Edit(/.agent-tooling/handoff/**)"', '"Edit(/elsewhere/**)"'],
     ['a harness that asks for AI attribution again', ['.claude/settings.json'], '"includeCoAuthoredBy": false', '"includeCoAuthoredBy": true'],
     ["a cloud session's Claude-Session trailer comes back", ['.claude/settings.json'], '"sessionUrl": false', '"sessionUrl": true'],
     ['the built-in /init (it writes a CLAUDE.md) allowed', ['.claude/settings.json'], '"Skill(init)"', '"Skill(none)"'],
-    // The orchestrator (PR 3).
+    // The orchestrator.
     ['the spawn rule never registered', ['.claude/settings.json'], '"matcher": "Agent"', '"matcher": "AgentX"'],
-    // Jira and the developer's folder (PR 3b): the file tools kept out of ~/.agent-tooling, and a
+    // Jira and the developer's folder: the file tools kept out of ~/.agent-tooling, and a
     // jira.js delete asking in Claude Code and Grok.
     ["Claude's file tools let into the developer's ~/.agent-tooling folder", ['.claude/settings.json'], '"Read(~/.agent-tooling/**)"', '"Read(~/.elsewhere/**)"'],
     ['Claude Code runs a jira.js delete unasked', ['.claude/settings.json'], 'jira.js delete:*)', 'jira.js help:*)'],
     ['Grok runs a jira.js delete unasked', ['.grok/config.toml'], '"Bash(node .claude/scripts/jira.js delete:*)"', '"Bash(node .claude/scripts/jira.js help:*)"'],
-    // Helper model pins (PR 3): no blanket model, bounded spawning, no stall restarts, real Cursor ids.
+    // Helper model pins: no blanket model, bounded spawning, no stall restarts, real Cursor ids.
     ['a blanket subagent model again (the lead and reviewer leave the session model)', ['.claude/settings.json'], '"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",', '"CLAUDE_CODE_SUBAGENT_MODEL": "opus",\n    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",'],
     ['helpers that may spawn subagents of their own', ['.claude/settings.json'], '"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2"', '"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "3"'],
     ['a long check run restarted as a stalled agent', ['.claude/settings.json'], '"CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS": "900000"', '"CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS": "300000"'],
@@ -110,7 +110,7 @@ try {
     ['a Cursor copy on an id Cursor does not know (it runs the parent model)', ['.cursor/agents/verifier.md'], 'model: claude-sonnet-5[effort=low]', 'model: claude-sonnet-5[effort=minimal]'],
     ["an Opus pin's Cursor copy on a guessed id (no Opus id is verified)", ['.cursor/agents/lead.md'], 'effort: xhigh\n', 'model: claude-opus-5\neffort: xhigh\n'],
     ['a Grok copy that keeps the model line', ['.grok/agents/scout.md'], 'readonly: true\n', 'readonly: true\nmodel: sonnet\n'],
-    // Audit fixes (EX-766, T-guards): a Read rule does not cover the tools that write files (GD-7).
+    // Audit fixes: a Read rule does not cover the tools that write files (GD-7).
     ["Claude's Edit and Write let into the developer's ~/.agent-tooling folder", ['.claude/settings.json'], '"Edit(~/.agent-tooling/**)"', '"Edit(~/.elsewhere/**)"'],
     // Every task kept moving: Claude Code's built-in task tools left as each model ships them, no shared
     // list in the settings, the session-start hook on a session's start, and the open-tasks check on
@@ -192,11 +192,11 @@ try {
     ['git-policy skips the authorship check', '.claude/hooks/check-git-policy.js', 'if (strangers.size) {', 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
     ['the review helper ignores outside-diff findings', '.claude/scripts/coderabbit-prompt.js', 'if (outside.length) add(', 'if (false) add(', '.claude/scripts/coderabbit-prompt.test.js'],
     ['the review helper reads quoted outside-diff prompts as-is', '.claude/scripts/coderabbit-prompt.js', 'const text = unquote(body);', 'const text = String(body || "");', '.claude/scripts/coderabbit-prompt.test.js'],
-    // The portable wait (PR 2): every actionable state ends it, and it gives up in time.
+    // The portable wait: every actionable state ends it, and it gives up in time.
     ['the review helper waits through a blocked round', '.claude/scripts/coderabbit-prompt.js', 'if (!WAIT_STATES.has(st)) return st;', "if (st === 'new' || st === 'clean') return st;", '.claude/scripts/coderabbit-prompt.test.js'],
     ['the review helper waits forever', '.claude/scripts/coderabbit-prompt.js', "if (now() - start + everyMs > maxMs) return 'timeout';", '', '.claude/scripts/coderabbit-prompt.test.js'],
     ['the review helper only knows the old consolidated title', '.claude/scripts/coderabbit-prompt.js', '|to fix review comments))<\\/summary>', '))<\\/summary>', '.claude/scripts/coderabbit-prompt.test.js'],
-    // A skipped finding: a reply with the reason AND a resolved thread (PR 2).
+    // A skipped finding: a reply with the reason AND a resolved thread.
     ['the review helper skips without resolving the thread', '.claude/scripts/coderabbit-prompt.js', "  await resolveThread(gh, t.threadId);\n  return { pr: Number(pr), state: 'skipped'", "  return { pr: Number(pr), state: 'skipped'", '.claude/scripts/coderabbit-prompt.test.js'],
     // A fixed finding: its thread resolved, with no reply (2026-10-20).
     ['the review helper leaves a fixed finding thread open', '.claude/scripts/coderabbit-prompt.js', "  await resolveThread(gh, t.threadId);\n  return { pr: Number(pr), state: 'resolved'", "  return { pr: Number(pr), state: 'resolved'", '.claude/scripts/coderabbit-prompt.test.js'],
@@ -214,7 +214,7 @@ try {
     ["the core answers an unparseable Cursor input in Claude Code's format, which Cursor ignores", '.claude/hooks/lib/guard-core.js', "return m ? { ...blank, host: 'cursor', source: 'cursor', event: m[1], isShell: m[1] === CURSOR_SHELL_EVENT } : blank;", 'return blank;', '.claude/hooks/check-git-policy.test.js'],
     ['the core blames an unreadable Cursor input on a missing conversation id', '.claude/hooks/lib/guard-core.js', "if (payload.kind === 'unreadable') return plain(", 'if (false) return plain(', '.claude/hooks/check-git-policy.test.js'],
     ['the confirmation hook reads a byte-order mark as text', '.claude/hooks/confirm-ask.js', "return require('./lib/guard-core.js').decodeHookInput(buf);", "return buf.toString('utf8');", '.claude/hooks/confirm-ask.test.js'],
-    // PR #1, CodeRabbit round 1.
+    // Findings from a CodeRabbit review.
     ['git-policy merges a PR that a URL places in another repository', '.claude/hooks/check-git-policy.js', '    if (!ctx.originSlug || slug !== ctx.originSlug) return (await foreignMerge(slug, `${url[2]}/${url[3]}`', '    if (false) return (await foreignMerge(slug, `${url[2]}/${url[3]}`', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy denies staging or testing the confirmation scripts', '.claude/hooks/check-git-policy.js', 'if (SCRIPT_NAMED.test(cmd) && (runsConfirmationScript(cmd, dialects) || SCRIPT_EXECUTED.test(cmd) || SCRIPT_WRITTEN.test(cmd) || SED_IN_PLACE.test(cmd))) return true;', 'if (SCRIPT_NAMED.test(cmd)) return true;', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets an in-place sed rewrite the store module', '.claude/hooks/check-git-policy.js', ' || SED_IN_PLACE.test(cmd)))', '))', '.claude/hooks/check-git-policy.test.js'],
@@ -226,7 +226,7 @@ try {
     ['the core reads a dispatcher that names another tool', '.claude/hooks/lib/guard-core.js', '&& input.tool_name === firstString(obj.toolName, obj.tool_name)) input = inner;', ') input = inner;', '.claude/hooks/check-destructive-sql.test.js'],
     ["the core unwraps Claude Code's arguments as if Grok had dispatched them", '.claude/hooks/lib/guard-core.js', "if (host === 'grok' && input && typeof input.tool_name === 'string' && 'tool_input' in input) {", "if (input && typeof input.tool_name === 'string' && 'tool_input' in input) {", '.claude/hooks/check-destructive-sql.test.js'],
     ["the confirmation hook sends another chat's agent looking for an action to run", '.claude/hooks/confirm-ask.js', "'other-conversation': ['belongs to another chat', nothing],", "'other-conversation': ['belongs to another chat', retry],", '.claude/hooks/confirm-ask.test.js'],
-    // The context autopilot (PR 2): it must never wedge a session, never touch a subagent's
+    // The context autopilot: it must never wedge a session, never touch a subagent's
     // compaction, and never let one run without instructions.
     ['the autopilot holds at the deadline', '.claude/hooks/context-autopilot.js', 'if (saved(note, state) || ctx.tokens >= range.deadline) return allow();', 'if (saved(note, state)) return allow();', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot holds after the agent's save", '.claude/hooks/context-autopilot.js', 'if (saved(note, state) || ctx.tokens >= range.deadline) return allow();', 'if (ctx.tokens >= range.deadline) return allow();', '.claude/hooks/context-autopilot.test.js'],
@@ -243,10 +243,10 @@ try {
     ['the autopilot acts under Cursor and Grok', '.claude/hooks/context-autopilot.js', 'if (env.CURSOR_PROJECT_DIR || env.CURSOR_VERSION || env.GROK_HOOK_EVENT) return false;', '', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot takes a known 1M model for a 200k one (live QA, 2026-10-09)', '.claude/hooks/context-autopilot.js', 'const window = state.window || modelWindow(ctx.model, ctx.tokens);\n    state.window = window;', 'let window = state.window || modelWindow(ctx.model, ctx.tokens);\n    if (window === MILLION && ctx.tokens < 200000) window = 200000;\n    state.window = window;', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot ignores a developer's own window", '.claude/hooks/context-autopilot.js', 'const fromEnv = parseWindow(env.CLAUDE_CODE_AUTO_COMPACT_WINDOW);', 'const fromEnv = null;', '.claude/hooks/context-autopilot.test.js'],
-    // PR 2, CodeRabbit round 1.
+    // Findings from a CodeRabbit review.
     ['the autopilot rewrites its state in place, where a parallel hook can read half of it', '.claude/hooks/context-autopilot.js', 'fs.renameSync(tmp, statePath);', 'fs.writeFileSync(statePath, data);', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot never sweeps a temp file left by a cut-short save', '.claude/hooks/context-autopilot.js', '|summary-\\d+\\.md|state\\.json\\.\\d+\\.tmp)$/', '|summary-\\d+\\.md)$/', '.claude/hooks/context-autopilot.test.js'],
-    // PR 3b: autopilot v2 (EX-531). Per-agent records, who compacts by token count, the early notice,
+    // Autopilot v2: per-agent records, who compacts by token count, the early notice,
     // plan mode, the thrash and overflow guards, and the session-folder sweep.
     ['the autopilot counts synthetic entries (the meter drops to about 0)', '.claude/hooks/context-autopilot.js', "if (msg.model === '<synthetic>' || e.isApiErrorMessage) continue;", 'if (false) continue;', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot reads Haiku 5 as a 200k window', '.claude/hooks/context-autopilot.js', 'if (/haiku-[5-9]/.test(m)) return MILLION;', '', '.claude/hooks/context-autopilot.test.js'],
@@ -269,14 +269,14 @@ try {
     ['the autopilot keeps an orphan record, silencing the agent', '.claude/hooks/context-autopilot.js', 'if (live(state, now) && !(ctx.lastRealTs > rec.ts)) return done();', 'if (live(state, now)) return done();', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot sweeps the current session's folder", '.claude/hooks/context-autopilot.js', 'if (f !== sid) sweepSession(p, now);', 'sweepSession(p, now);', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot sweeps a session folder recursively, unknown files and all', '.claude/hooks/context-autopilot.js', 'fs.rmdirSync(folder);', 'fs.rmSync(folder, { recursive: true, force: true });', '.claude/hooks/context-autopilot.test.js'],
-    // PR 3b review: only writers are gated, a compaction with no record still ends the episode.
+    // From its review: only writers are gated, a compaction with no record still ends the episode.
     ['the autopilot keeps an episode open across a compaction it has no record of', '.claude/hooks/context-autopilot.js', 'if (ctx.boundaryTs != null && ctx.boundaryTs >= began) {', 'if (false) {', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot's record misses a plan file the meter has not seen", '.claude/hooks/context-autopilot.js', 'ctx.planFile || state.planFile ||', 'state.planFile ||', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot sends notices to a read-only agent', '.claude/hooks/context-autopilot.js', "if (stem !== 'main' && (p.agent_type || agentType(tx)) !== WRITER_TYPE) return null;", '', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot reads a subagent's type from the payload only", '.claude/hooks/context-autopilot.js', '(p.agent_type || agentType(tx))', 'p.agent_type', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot holds a read-only agent's compaction", '.claude/hooks/context-autopilot.js', "if (who.agent.stem !== 'main' && agentType(who.tx) !== WRITER_TYPE) return generic();", '', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot stops its sweep at the first entry it cannot read', '.claude/hooks/context-autopilot.js', '    } catch {}\n  }\n}\nfunction sweepSession(', '    } catch {\n      return;\n    }\n  }\n}\nfunction sweepSession(', '.claude/hooks/context-autopilot.test.js'],
-    // EX-766 audit (AP-1 to AP-5): ExitPlanMode leaves plan mode at once, the type is read before any
+    // Audit fixes (AP-1 to AP-5): ExitPlanMode leaves plan mode at once, the type is read before any
     // transcript scan, the transcript's plan file wins, and the live runs reach the main session's summary.
     ['the autopilot keeps plan mode after ExitPlanMode until the next tool call', '.claude/hooks/context-autopilot.js', "  if (isTool && p.tool_name === 'ExitPlanMode' && (!mode || mode === 'plan')) mode = 'default';\n", '', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot scans for a read-only agent's transcript before reading its type", '.claude/hooks/context-autopilot.js', "  if (stem !== 'main' && p.agent_type && p.agent_type !== WRITER_TYPE) return null;\n", '', '.claude/hooks/context-autopilot.test.js'],
@@ -285,7 +285,7 @@ try {
     ["the autopilot gives a lead's own compaction the coordinator's run line", '.claude/hooks/context-autopilot.js', "runs: a.stem === 'main' ? runs : []", 'runs', '.claude/hooks/context-autopilot.test.js'],
     ["the autopilot misses a linked worktree's runs (no commondir)", '.claude/hooks/lib/checkout.js', "      return path.resolve(gitDir, fs.readFileSync(path.join(gitDir, 'commondir'), 'utf8').trim());", '      return gitDir;', '.claude/hooks/context-autopilot.test.js'],
     ['the autopilot names a run whose tasks are all removed', '.claude/hooks/context-autopilot.js', ".some((t) => t && t.status === 'active')", '.some((t) => t)', '.claude/hooks/context-autopilot.test.js'],
-    // PR 2 round 1: findings from the adoption PRs' reviews, and the same bug class swept through
+    // Findings from the adoption PRs' reviews, and the same bug class swept through
     // both shell guards (every spelling gh and git accept for an option counts).
     ['the SQL guard ends a nested block comment at its first */', '.claude/hooks/check-destructive-sql.js', "if (sql[j] === '/' && sql[j + 1] === '*') {", 'if (false) {', '.claude/hooks/check-destructive-sql.test.js'],
     ['git-policy reads a failed branch lookup as a detached HEAD', '.claude/hooks/check-git-policy.js', 'if (!ctx.current && ctx.currentUnknown) {', 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
@@ -306,7 +306,7 @@ try {
     ['ssm-run.js gives SSM the whole --wait to deliver the command again', '.claude/scripts/ssm-run.js', "'--timeout-seconds', String(DELIVERY_S),", "'--timeout-seconds', String(REMOTE_EXEC_TIMEOUT_S),", '.claude/scripts/ssm-run.test.js'],
     ['worktree.js loses the removal when a branch deletion fails', '.claude/scripts/worktree.js', 'const firstLine = (e) =>', 'const firstLine = (e) => { throw e; }; const unused = (e) =>', '.claude/scripts/worktree.test.js working'],
     ['worktree removal keeps a worktree for its handoff notes', '.claude/hooks/lib/worktree-files.js', 'if (DISPOSABLE_PREFIXES.some((p) => norm.startsWith(p))) return true;', '', '.claude/scripts/worktree.test.js working'],
-    // PR 3: findings from the adoption PRs' reviews.
+    // More findings from the adoption PRs' reviews.
     ["worktree.js lets the caller's GIT_DIR pick the repository", '.claude/scripts/worktree.js', 'for (const k of Object.keys(process.env)) if (REPO_LOCAL_ENV.test(k)) delete process.env[k];', '', '.claude/scripts/worktree.test.js working'],
     ['worktree.js keeps config injected through the environment, which can redirect origin', '.claude/scripts/worktree.js', String.raw`|CONFIG_PARAMETERS|CONFIG_COUNT|CONFIG_KEY_\d+|CONFIG_VALUE_\d+`, '', '.claude/scripts/worktree.test.js working'],
     ["the review helper takes CodeRabbit's empty reply review for the round", '.claude/scripts/coderabbit-prompt.js', 'const latest = reviews.filter(isRound).pop() || reviews[reviews.length - 1];', 'const latest = reviews[reviews.length - 1];', '.claude/scripts/coderabbit-prompt.test.js'],
@@ -333,7 +333,7 @@ try {
     ['the review helper stops waiting on a round with no review while CodeRabbit is still on it', '.claude/scripts/coderabbit-prompt.js', "state: ready.ready ? 'clean' : rateLimited ? 'rate-limited' : waiting ? 'pending' : 'blocked'", "state: ready.ready ? 'clean' : rateLimited ? 'rate-limited' : 'blocked'", '.claude/scripts/coderabbit-prompt.test.js'],
     ['the review helper reports a no-review rate limit as plain pending', '.claude/scripts/coderabbit-prompt.js', "state: ready.ready ? 'clean' : rateLimited ? 'rate-limited' : waiting ? 'pending' : 'blocked'", "state: ready.ready ? 'clean' : false ? 'rate-limited' : waiting ? 'pending' : 'blocked'", '.claude/scripts/coderabbit-prompt.test.js'],
     ['the review helper gives a no-review rate limit no retrigger time', '.claude/scripts/coderabbit-prompt.js', 'if (rateLimited) Object.assign(out, retriggerInfo(rateLimitInfo(facts.issueComments), st, now));', '', '.claude/scripts/coderabbit-prompt.test.js'],
-    // The orchestrator (PR 3): subagent asks, spawns, leads, short-lived branches, deletion.
+    // The orchestrator: subagent asks, spawns, leads, short-lived branches, deletion.
     ['the core lets a Claude Code subagent ask the developer', '.claude/hooks/lib/guard-core.js', "const handedBack = decision === 'ask' && Boolean(payload && payload.subagent);", 'const handedBack = false;', '.claude/hooks/check-git-policy.test.js'],
     ['the core reads a Grok child as a Claude Code subagent', '.claude/hooks/lib/guard-core.js', "const subagent = host === 'claude' ? firstString(obj.agent_id) : '';", 'const subagent = firstString(obj.agent_id, obj.subagentType);', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets a lead spawn any subagent', '.claude/hooks/check-git-policy.js', "if (payload.agentType === 'lead' && !HELPERS.has(type)) {", 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
@@ -352,7 +352,7 @@ try {
     ['a create through executeWrite is judged on the wrapper, not its inputs', '.claude/hooks/check-jira-create.js', 'const opInput = generic ? payload.input.inputs : payload.input;', 'const opInput = payload.input;', '.claude/hooks/check-jira-create.test.js'],
     ['the PR guard lets a subagent open a PR', '.claude/hooks/check-pr-sync.js', 'if (core.isSubagent(payload)) return out.deny(', 'if (false) return out.deny(', '.claude/hooks/check-pr-sync.test.js'],
     ['the PR guard judges a REST create on another host by this checkout', '.claude/hooks/check-pr-sync.js', 'if (rest && rest.host) return out.ask(', 'if (false) return out.ask(', '.claude/hooks/check-pr-sync.test.js'],
-    // Subagent containment (PR 3, section E): every tool's subagents, pushes, ref writes, the claim,
+    // Subagent containment (section E): every tool's subagents, pushes, ref writes, the claim,
     // branches, PRs, the API, worktree.js and deleting run worktrees by hand.
     ['the core misses a Cursor subagent', '.claude/hooks/lib/guard-core.js', '(payload.subagent || payload.parentToolCallId || payload.grokChild)', '(payload.subagent || payload.grokChild)', '.claude/hooks/check-git-policy.test.js'],
     ['the core misses a Grok child', '.claude/hooks/lib/guard-core.js', '(payload.subagent || payload.parentToolCallId || payload.grokChild)', '(payload.subagent || payload.parentToolCallId)', '.claude/hooks/check-git-policy.test.js'],
@@ -390,7 +390,7 @@ try {
     ['git-policy lets rm -rf take a run worktree', '.claude/hooks/check-git-policy.js', 'if (at !== -1 && parts.length - at <= 2) {', 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy asks about deleting inside a run worktree', '.claude/hooks/check-git-policy.js', 'if (at !== -1 && parts.length - at <= 2) {', 'if (at !== -1) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets a pattern under agent-worktrees through', '.claude/hooks/check-git-policy.js', 'if (!/agent-worktrees/i.test(t)) continue;', 'continue;', '.claude/hooks/check-git-policy.test.js'],
-    // The Workflow tool (PR 3, Pass C): no isolation, no helper model, an approved run plan.
+    // The Workflow tool (Pass C): no isolation, no helper model, an approved run plan.
     ['git-policy never judges the Workflow tool', '.claude/hooks/check-git-policy.js', "if (payload.toolName === 'Workflow') return judgeWorkflow(payload, deps);", '', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets a workflow pass isolation', '.claude/hooks/check-git-policy.js', String.raw`if (/\bisolation\s*:/.test(script)) {`, 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets a workflow give a helper a model', '.claude/hooks/check-git-policy.js', String.raw`.some((o) => /agentType\s*:\s*['"` + '`' + String.raw`](?:scout|verifier)['"` + '`' + String.raw`]/.test(o) && /\bmodel\s*:/.test(o))`, '.some(() => false)', '.claude/hooks/check-git-policy.test.js'],
@@ -403,7 +403,7 @@ try {
     ['git-policy takes a quoted approval message for an approval', '.claude/hooks/check-git-policy.js', "if (c.type === 'tool_result' && exits.has(c.tool_use_id) && !c.is_error", "if (c.type === 'tool_result' && !c.is_error", '.claude/hooks/check-git-policy.test.js'],
     ['git-policy takes a rejected plan for an approval', '.claude/hooks/check-git-policy.js', 'if (/^User has approved your plan/.test(said)) {', 'if (true) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy keeps the first approval, not the last', '.claude/hooks/check-git-policy.js', '          plan = e.toolUseResult.plan;', '          plan = plan === null ? e.toolUseResult.plan : plan;', '.claude/hooks/check-git-policy.test.js'],
-    // The Workflow tool (EX-766, T-run): a persisted approval, the plan file and tasks bound to the
+    // The Workflow tool: a persisted approval, the plan file and tasks bound to the
     // approval, and any workflow agent that can write.
     ['git-policy reads an approval persisted out of the transcript as none', '.claude/hooks/check-git-policy.js', ").replace(PERSISTED, '');", ');', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy takes any plan file for the approved one', '.claude/hooks/check-git-policy.js', 'if (planSha(planFile.text) !== approved.sha) {', 'if (false) {', '.claude/hooks/check-git-policy.test.js table'],
@@ -429,7 +429,7 @@ try {
     ['the real hook loses the checkout it runs from', '.claude/hooks/check-git-policy.js', '    guardRoot,\n    sessionList: session,', '    guardRoot: undefined,\n    sessionList: session,', '.claude/hooks/check-git-policy.test.js'],
     ["the real hook reads the session's lock in the cwd repo", '.claude/hooks/check-git-policy.js', 'lockedAsset: (rel, at = root) => lockedAsset(at, rel),', 'lockedAsset: (rel) => lockedAsset(root, rel),', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy reads a relative plan file', '.claude/hooks/check-git-policy.js', String.raw`if (!/^(?:[A-Za-z]:[\\/]|\/)/.test(file)) return { error:`, 'if (false) return { error:', '.claude/hooks/check-git-policy.test.js table'],
-    // Production workflows (PR 3b): the repo's list, gh workflow run and gh run rerun, the dispatch
+    // Production workflows: the repo's list, gh workflow run and gh run rerun, the dispatch
     // and rerun API calls, a broken repo.json, and a subagent handed back in every tool. The table
     // catches each, so these pay for the table only.
     ['git-policy misses a listed production workflow by its file', '.claude/hooks/check-git-policy.js', 'if (prod.has(file)) return { production: true', 'if (false) return { production: true', '.claude/hooks/check-git-policy.test.js table'],
@@ -446,20 +446,20 @@ try {
     ['git-policy lets -R start a workflow in another repository unasked', '.claude/hooks/check-git-policy.js', "return ctx.originSlug && slug === ctx.originSlug ? '' : `-R ${repo} names another repository`;", "return '';", '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy takes --help=false for help', '.claude/hooks/check-git-policy.js', "if (name === '--help') r.help = eq === -1 || GO_TRUE.has(a.slice(eq + 1));", "if (name === '--help') r.help = true;", '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy takes -h=false for help', '.claude/hooks/check-git-policy.js', "if (a[j] === 'h') r.help = GO_TRUE.has(a.slice(j + 2));", "if (a[j] === 'h') r.help = true;", '.claude/hooks/check-git-policy.test.js table'],
-    // The developer's ~/.agent-tooling folder (PR 3b): the credentials named, a path inside it, and a
+    // The developer's ~/.agent-tooling folder: the credentials named, a path inside it, and a
     // relative path read from where a cd left the command.
     ['git-policy lets a command name the Jira credentials', '.claude/hooks/check-git-policy.js', 'if (CREDENTIALS_NAMED.test(cmd)) return DEV_FOLDER;', '', '.claude/hooks/check-git-policy.test.js table'],
     ["git-policy lets a path inside the developer's folder through", '.claude/hooks/check-git-policy.js', 'if (inside(abs)) return DEV_FOLDER;', '', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy cuts a word at a quoted home reference ("$HOME"/.agent-tooling)', '.claude/hooks/check-git-policy.js', "const joined = cmd.replace(QUOTED_PIECE, '$2');", 'const joined = cmd;', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy reads a relative path from the session directory, past a cd', '.claude/hooks/check-git-policy.js', 'const where = core.effectiveCwd(cmd, dialects, deps.cwd, m.index);', 'const where = { cwd: deps.cwd };', '.claude/hooks/check-git-policy.test.js table'],
-    // jira.js (PR 3b): every delete asks, a subagent hands it back, and only the synced copy runs.
+    // jira.js: every delete asks, a subagent hands it back, and only the synced copy runs.
     ['git-policy lets a jira.js delete run unasked', '.claude/hooks/check-git-policy.js', 'if (args.every((a) => JIRA_HELP.has(a))) return ALLOW;', 'return ALLOW;', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy lets a subagent run jira.js', '.claude/hooks/check-git-policy.js', 'if (args.every((a) => JIRA_HELP.has(a))) return ALLOW;', 'if (ctx.sub || args.every((a) => JIRA_HELP.has(a))) return ALLOW;', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy runs a jira.js edited since the sync', '.claude/hooks/check-git-policy.js', "if (!same || (deps.lockedAsset ? deps.lockedAsset(JIRA_REL) : 'unlocked') !== 'match') {", 'if (!same) {', '.claude/hooks/check-git-policy.test.js table'],
     ['git-policy misses a jira.js named without .js', '.claude/hooks/check-git-policy.js', 'return isFile(`${abs}.js`) || isWant(`${abs}.js`) ? `${abs}.js` : null;', 'return null;', '.claude/hooks/check-git-policy.test.js table'],
     ['repo-config takes a workflow name without .yml', '.claude/hooks/lib/repo-config.js', 'const WORKFLOW_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*[.]ya?ml$/;', 'const WORKFLOW_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;', '.claude/hooks/check-git-policy.test.js table'],
     ["the core's hand-back loses its prefix", '.claude/hooks/lib/guard-core.js', 'return `HAND BACK: ${reason}', 'return `${reason}', '.claude/hooks/check-git-policy.test.js table'],
-    // Claim liveness (PR 3b): a claim ends with its owner. The owner's own transcript, found from the
+    // Claim liveness: a claim ends with its owner. The owner's own transcript, found from the
     // caller's transcript_path (workflow agents' included), decides; without it, the 60-minute rule.
     ["a quiet lead's claim still blocks the next lead", '.claude/hooks/lib/claim.js', 'return now - last < (inToolCall(file) ? CLAIM_FRESH_MS : OWNER_IDLE_MS);', 'return true;', '.claude/hooks/check-git-policy.test.js table'],
     ["a live lead's claim lapses", '.claude/hooks/lib/claim.js', 'return now - last < (inToolCall(file) ? CLAIM_FRESH_MS : OWNER_IDLE_MS);', 'return false;', '.claude/hooks/check-git-policy.test.js table'],
@@ -485,7 +485,7 @@ try {
     ["readClaim drops the claim's transcript", '.claude/hooks/lib/claim.js', "transcript: typeof c.transcript === 'string' ? c.transcript : ''", "transcript: ''", '.claude/hooks/check-git-policy.test.js table'],
     ["writeClaim drops the writer's transcript", '.claude/hooks/lib/claim.js', '? { agent, at: now, transcript } :', '? { agent, at: now } :', '.claude/hooks/check-git-policy.test.js table'],
     ["git-policy claims without the writer's transcript", '.claude/hooks/check-git-policy.js', 'claims.writeClaim(dirs[0], ctx.agentId, Date.now(), ctx.transcript);', 'claims.writeClaim(dirs[0], ctx.agentId, Date.now());', '.claude/hooks/check-git-policy.test.js table'],
-    // jira.js itself (PR 3b): the token goes to Atlassian only, is never printed or read from the
+    // jira.js itself: the token goes to Atlassian only, is never printed or read from the
     // environment, and nothing is deleted unless every issue passes.
     ['jira.js sends the token to any site', '.claude/scripts/jira.js', 'if (!SITE.test(siteText)) return refuse(', 'if (false) return refuse(', '.claude/scripts/jira.test.js'],
     ['jira.js echoes a malformed credentials file', '.claude/scripts/jira.js', '  } catch {\n    // Fixed text: a JSON error message quotes the file', '  } catch (e) {\n    return { file, problems: [String(e.message)] };\n    // Fixed text: a JSON error message quotes the file', '.claude/scripts/jira.test.js'],
@@ -506,13 +506,13 @@ try {
     ['git-policy lets --delete-branch close a stacked PR', '.claude/hooks/check-git-policy.js', 'if (m.deleteBranch && stacked) {', 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets --delete-branch take local commits with it', '.claude/hooks/check-git-policy.js', "if (local && ctx.tryGit(['merge-base', '--is-ancestor', local, pr.headRefOid]) === null) {", 'if (false) {', '.claude/hooks/check-git-policy.test.js'],
     ['git-policy lets gh pr close delete a branch unasked', '.claude/hooks/check-git-policy.js', "if (!closeDeletes(ghArgs(words, 'pr', 'close'))) return ALLOW;", 'return ALLOW;', '.claude/hooks/check-git-policy.test.js'],
-    ['a 0x1f cuts a commit message again (Community #196)', '.claude/hooks/lib/merged.js', String.raw`return { email, name, body: body.join('\x1f') };`, "return { email, name, body: body[0] || '' };", '.claude/hooks/check-git-policy.test.js'],
+    ['a 0x1f cuts a commit message again', '.claude/hooks/lib/merged.js', String.raw`return { email, name, body: body.join('\x1f') };`, "return { email, name, body: body[0] || '' };", '.claude/hooks/check-git-policy.test.js'],
     ['git-policy trusts log records that no longer match the commits (a 0x1e)', '.claude/hooks/check-git-policy.js', 'if (commits.length !== Number(count)) return', 'if (false) return', '.claude/hooks/check-git-policy.test.js'],
     ['a confirm reply passes its good codes and drops the rest', '.claude/hooks/lib/confirmations.js', 'const ok = judged.length > 0 && judged.every((r) => r.ok);', 'const ok = judged.some((r) => r.ok);', '.claude/hooks/confirm-ask.test.js'],
     ['a confirm reply takes more than four codes', '.claude/hooks/lib/confirmations.js', 'const MAX_CODES = 4;', 'const MAX_CODES = 9;', '.claude/hooks/confirm-ask.test.js'],
     ["two roots' copies of a guard share one approval mark (Cursor multi-root)", '.claude/hooks/lib/guard-core.js', 'return `${guard}.${root}`;', 'return guard;', '.claude/hooks/check-git-policy.test.js'],
     ['feature/, fix/ and chore/ are long-lived again', '.claude/hooks/lib/repo-config.js', "'bugfix/', 'feature/', 'fix/', 'chore/']", "'bugfix/']", '.claude/hooks/check-git-policy.test.js'],
-    // worktree.js (PR 3): the manifest never aims a deletion; runs span repos and branch styles.
+    // worktree.js: the manifest never aims a deletion; runs span repos and branch styles.
     ['worktree.js deletes a branch the manifest names, short-lived or not', '.claude/scripts/worktree.js', "if (!isTempBranch(cfg, branch) || [cfg.branches.production, 'main', cfg.branches.integration].includes(branch) || branch === currentBranch(tr)) {", 'if (false) {', '.claude/scripts/worktree.test.js styles'],
     ['worktree.js removes a worktree outside agent-worktrees', '.claude/scripts/worktree.js', 'if (!dest.startsWith(home)) refuse(', 'if (false) refuse(', '.claude/scripts/worktree.test.js styles'],
     ['worktree.js removes a worktree it did not lock for the task', '.claude/scripts/worktree.js', 'if (!entry || entry.locked !== `agent-run ${m.run} task ${task}`) refuse(', 'if (false) refuse(', '.claude/scripts/worktree.test.js styles'],
@@ -530,7 +530,7 @@ try {
     ['worktree.js gives a task a branch origin already has', '.claude/scripts/worktree.js', 'if (remote) refuse(', 'if (false) refuse(', '.claude/scripts/worktree.test.js styles'],
     ["worktree.js copies the run repo's files into another repo's worktree", '.claude/scripts/worktree.js', 'const copied = copyIncludes(tr.top, dest);', 'const copied = copyIncludes(r.top, dest);', '.claude/scripts/worktree.test.js styles'],
     ['worktree.js cleanup removes a task whose work is not merged', '.claude/scripts/worktree.js', "return { waiting: { run: m.run, task, branch: t.branch, why: 'its work is not merged yet' } };", '', '.claude/scripts/worktree.test.js styles'],
-    // worktree.js (PR 3, the orchestrator): run worktrees in agent-worktrees/, the suite lock, a lead's
+    // worktree.js (the orchestrator): run worktrees in agent-worktrees/, the suite lock, a lead's
     // claim, the HEAD check, the sweep and leveling W; lib/merged.js's superseded proof.
     ['worktree.js puts run worktrees back under .claude/worktrees, where Jest finds no tests', '.claude/scripts/worktree.js', "const WORKTREES = 'agent-worktrees';", "const WORKTREES = '.claude/worktrees';", '.claude/scripts/worktree.test.js working'],
     ['worktree.js never lists agent-worktrees/ in info/exclude', '.claude/scripts/worktree.js', 'excludeWorktrees(tr);', '', '.claude/scripts/worktree.test.js working'],
@@ -585,10 +585,10 @@ try {
     ['deletions never consult superseded', '.claude/hooks/lib/merged.js', 'if (merge) for (const r of refs) if (merge(tip, r)) return', 'if (false) for (const r of refs) if (merge(tip, r)) return', '.claude/hooks/check-git-policy.test.js'],
     ["superseded lets a configured attributes file fake a match (real git)", '.claude/hooks/lib/merged.js', "'-c', `core.attributesFile=${NULL_DEVICE}`, ", '', '.claude/scripts/worktree.test.js superseded'],
     ["superseded lets the checkout's .gitattributes fake a match (real git)", '.claude/hooks/lib/merged.js', '`--attr-source=${empty}`, ', '', '.claude/scripts/worktree.test.js superseded'],
-    // Community #196 G2: a fork's PR is judged against the upstream's base, not origin's copy.
+    // A fork's PR is judged against the upstream's base, not origin's copy.
     ["PR guard judges a fork against origin's copy of the base", '.claude/hooks/check-pr-sync.js', 'const baseRemote = baseRemoteOf(git);', "const baseRemote = 'origin';", '.claude/hooks/check-pr-sync.test.js'],
     ["PR guard never fetches the fork's upstream", '.claude/hooks/check-pr-sync.js', "if (baseRemote !== 'origin') git(['fetch', '--quiet', baseRemote]);", '', '.claude/hooks/check-pr-sync.test.js'],
-    // The coordinator's tools (EX-766, T-coordinator): landing by the verified sha only, the run's
+    // The coordinator's tools: landing by the verified sha only, the run's
     // record (unique names, locked writes, saved entries, result, progress), the suite lock, and the
     // gate before a PR is called ready.
     ['worktree.js land lands an unverified head', '.claude/scripts/worktree.js', 'if (!isVerified(target.verified, target.sha)) refuse(', 'if (false) refuse(', '.claude/scripts/worktree.test.js land'],
@@ -636,7 +636,7 @@ try {
     ['the ready gate prints a merge line without the literal head sha', '.claude/scripts/coderabbit-prompt.js', 'out.merge = `gh pr merge ${pr.number} --merge --match-head-commit ${head}${repoArg}`;', 'out.merge = `gh pr merge ${pr.number} --merge${repoArg}`;', '.claude/scripts/coderabbit-prompt.test.js'],
     ['the ready wait stops while CI is still running', '.claude/scripts/coderabbit-prompt.js', "return last.ready ? 'ready' : last.missing.every((m) => m.kind === 'wait') ? 'pending' : 'blocked';", "return last.ready ? 'ready' : 'blocked';", '.claude/scripts/coderabbit-prompt.test.js'],
     ["the ready gate loses a pending run's checks", '.claude/scripts/coderabbit-prompt.js', "return JSON.parse((e && e.stdout) || '');", 'return [];', '.claude/scripts/coderabbit-prompt.test.js'],
-    // Audit fixes (EX-766, T-guards): GD-1 jira.js subtasks, GD-2 the confirmation guard's false
+    // Audit fixes: GD-1 jira.js subtasks, GD-2 the confirmation guard's false
     // positives, GD-3 an unresolved cd, GD-4 the one-step hint, GD-5 aws writes, GD-8 the developer's
     // folder, GD-9 the same-repo dispatch, GD-11 the coordinator's commits in a run worktree.
     ['jira.js deletes a subtask someone else reported without --others', '.claude/scripts/jira.js', 'if ((!subReporter || subReporter.accountId !== me.json.accountId) && !opts.others)', 'if (false)', '.claude/scripts/jira.test.js'],
@@ -755,8 +755,6 @@ try {
     ['the session start names no task file with tasks ticked', '.claude/hooks/session-role.js', "if (on.has('tasks')) lines.push(", 'if (false) lines.push(', '.claude/hooks/session-role.test.js'],
     ['the session start names no file for Jira without tasks', '.claude/hooks/session-role.js', "else if (on.has('jira')) lines.push(", 'else if (false) lines.push(', '.claude/hooks/session-role.test.js'],
     ['the checklist suggests no tick', '.claude/hooks/lib/features.js', "picks up from it after', true],", "picks up from it after'],", '.claude/hooks/features.test.js'],
-    // A cloud session is only a helper the laptop starts (2026-11-12): the retired state repo's token stays off limits.
-    ['a command may print the state repo token', '.claude/hooks/check-git-policy.js', "  if (STATE_TOKEN.test(cmd)) return verdict('deny', STATE_TOKEN_WHY);", '', '.claude/hooks/check-git-policy.test.js'],
     ["a notebook's SQL is never read", '.claude/hooks/check-destructive-sql.js', "  if (kind === 'notebook') return judgeNotebook(payload.input, out);", '', '.claude/hooks/check-destructive-sql.test.js'],
     ['a notebook with a destructive cell is allowed', '.claude/hooks/check-destructive-sql.js', '    if (why) return out.ask(`Notebook database cell ${i + 1}: ${why}`);', '', '.claude/hooks/check-destructive-sql.test.js'],
     ['running a notebook is no longer guarded', '.claude/hooks/lib/supabase-tools.js', "  'run_notebook',\n", '', '.claude/hooks/check-destructive-sql.test.js'],
@@ -960,7 +958,7 @@ try {
     ['executeDestructive runs unasked', '.claude/hooks/check-jira-create.js', 'if (bareName(payload.toolName) === DESTRUCTIVE) return judgeDestructive(payload, out);', '', '.claude/hooks/check-jira-create.test.js'],
     ['a cloud session deletes through the Atlassian connector', '.claude/hooks/check-jira-create.js', "if (payload.host === 'claude' && core.isCloud(env)) return out.deny(", 'if (false) return out.deny(', '.claude/hooks/check-jira-create.test.js'],
     ['any value of the cloud marker reads as a cloud','.claude/hooks/lib/guard-core.js', "env.CLAUDE_CODE_REMOTE === 'true'", 'Boolean(env.CLAUDE_CODE_REMOTE)', '.claude/hooks/check-git-policy.test.js table'],
-    // Read-only checks on any box with ssm-run.js --read (the developer's yes, 2026-11-11): the script's
+    // Read-only checks on any box with ssm-run.js --read: the script's
     // allowlist is the trust boundary, and the guard lets through only what that script will judge.
     ['ssm-run.js --read sends a check with shell syntax in it', '.claude/scripts/ssm-run.js', 'if (bad !== undefined) die(', 'if (false) die(', '.claude/scripts/ssm-run.test.js'],
     ['ssm-run.js --read sends any command', '.claude/scripts/ssm-run.js', 'if (!READ_FORMS.some(([, re]) => re.test(check))) {', 'if (false) {', '.claude/scripts/ssm-run.test.js'],
@@ -1006,7 +1004,7 @@ try {
   }
   guardCases = guardCases.filter(mine);
 
-  // ---- orchestrate-run.js (EX-766, T-run) -----------------------------------------------------------
+  // ---- orchestrate-run.js ---------------------------------------------------------------------------
   // Its gates: the verifier's plan-check match, the hand-back wrapper, the empty check set, the task cap,
   // and the rules that keep review findings and post-review commits from being lost.
   orCases = [

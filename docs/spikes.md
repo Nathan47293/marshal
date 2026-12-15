@@ -1,4 +1,4 @@
-# Pass B spikes (toolkit PR 3), 2026-10-15
+# Pass B spikes, 2026-10-15
 
 The live checks the orchestrated runs were designed on, kept as a record: each row is what Claude Code
 did on the day, and what that changed in the build. A later Claude Code release can behave

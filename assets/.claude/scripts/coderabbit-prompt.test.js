@@ -184,7 +184,7 @@ check(r.state === 'blocked' && r.reasons.length === 1, `green but an open thread
 r = cr.report(1, facts({ reviews: [review], issueComments: [summary(OLD)] }), {});
 check(r.state === 'unchanged', `still reviewing reports unchanged (${r.state})`);
 // Still reviewing AND an open thread from the last round: CodeRabbit resolves what the push fixed as
-// it reviews, so this is still waiting, not blocked (PR #1, 2026-10-07: a poll stopped on `blocked`
+// it reviews, so this is still waiting, not blocked (2026-10-07: a poll stopped on `blocked`
 // a minute into the re-review).
 r = cr.report(1, facts({ reviews: [review], issueComments: [summary(OLD)], threads: { total: 1, nodes: [{ isResolved: false }] } }), {});
 check(r.state === 'unchanged' && r.reasons.some((x) => /thread/.test(x)), `a re-review in progress reports unchanged even with open threads (${JSON.stringify(r)})`);
@@ -204,7 +204,7 @@ check(r.state === 'pending' && r.reasons.length > 0, `no review and CodeRabbit s
 check(cr.report(1, facts({ reviews: [], statuses: [] }), {}).state === 'pending', 'no review and no CodeRabbit status yet: pending');
 r = cr.report(1, facts({ reviews: [], threads: { total: 1, nodes: [{ isResolved: false }] } }), {});
 check(r.state === 'blocked' && r.reasons.join().includes('unresolved'), `no review, CodeRabbit done, a thread still open: blocked, not pending (${JSON.stringify(r)})`);
-// Community #196 G3: rate-limited before any review is reported as such, with when a push gets
+// A head rate-limited before any review is reported as such, with when a push gets
 // reviewed (ETA + 2 min after the notice), not as a bare 'pending'. A 5-minute ETA comes due before
 // the 10-minute waiver would turn the head clean.
 r = cr.report(1, limited(5, { reviews: [] }), {}, after(1));
@@ -227,7 +227,7 @@ r = cr.report(1, replied, {});
 check(r.state === 'new' && r.latestReviewId === '41' && r.findingsCount === 1 && r.promptText.includes('Guard the empty list') && r.hash !== cr.EMPTY_HASH, `a reply's empty review does not hide the round's findings (${JSON.stringify(r).slice(0, 200)})`);
 check(cr.report(1, replied, { lastReviewId: '41', processedHash: r.hash }).state === 'blocked', '...and once that round is committed, the reply does not reopen it');
 // An approval, empty as CodeRabbit posts it, still closes the round before it: with no saved state,
-// that round's prompts are not new again (CodeRabbit, PR 3 round 2).
+// that round's prompts are not new again (a CodeRabbit review).
 const approval = { id: 43, user: BOT, state: 'APPROVED', commit_id: HEAD, submitted_at: t(27), body: '' };
 r = cr.report(1, facts({ reviews: [roundReview, approval], reviewComments: [inline] }), {});
 check(r.state === 'clean' && r.latestReviewId === '43' && r.findingsCount === 0, `an empty approval after a round closes it (${JSON.stringify(r).slice(0, 200)})`);

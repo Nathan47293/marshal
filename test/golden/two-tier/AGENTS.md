@@ -493,7 +493,7 @@ of the session that asked.
 - **Required CI** before a merge: `ci`.
 - **Jira:** project `EX`, through the Atlassian MCP server; bugs go through the `bug-workflow`
   skill.
-- **Jira epics:** every new task or story sits under one of `EX-1` App and `EX-2` Other and joins the active
+- **Jira epics:** every new task or story sits under one of `EX-1` Platform and `EX-2` Payments and joins the active
   sprint, and every new issue is assigned (the `jira` skill; a guard on the create call checks it).
   Small work is one task with no subtasks; several pieces of work on one product are subtasks of one
   parent task for that product.

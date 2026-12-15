@@ -93,8 +93,6 @@
 //                   input name one), writes them, touches their store (~/.agent-tooling/confirmations)
 //                   or carries a live code: only the developer confirms, by replying `confirm <code>`
 //                   in the chat.
-//   any tool        deny a command that names AGENT_STATE_TOKEN (the token a cloud environment once
-//                   carried for the state repo: no agent reads, prints or passes it on)
 //   any tool        deny a command that names the developer's ~/.agent-tooling folder (the store and
 //                   the Jira credentials): `.agent-tooling` next to `credentials`, or any path that
 //                   resolves inside it (~, $HOME, %USERPROFILE%, the literal path, a relative path
@@ -307,8 +305,6 @@ function feedsFileWrite(cmd, opener) {
 // the guard cannot resolve (a variable it does not know) is denied, since it may point there.
 // ponytail: text matching, not a sandbox: a program that builds the path piece by piece still gets
 // there. It stops mistakes, not sabotage, as the store's own protection does.
-const STATE_TOKEN = /AGENT_STATE_TOKEN/i;
-const STATE_TOKEN_WHY = "This command names AGENT_STATE_TOKEN, the developer's token for the state repo, once kept in a cloud environment. No agent reads, prints or passes it on, and nothing in the toolkit uses it any more.";
 const DEV_FOLDER = "This command names the developer's ~/.agent-tooling folder, which holds the confirmation store and the Jira credentials. No agent reads, lists or writes it: jira.js reads the credentials itself, and nothing else needs them.";
 const CREDENTIALS_NAMED = /[.]agent-tooling\W{0,12}credentials/i;
 // From a word's start only: a scan that tried every position inside a long word was quadratic.
@@ -380,7 +376,7 @@ function judgeFileTool(payload, deps) {
     // machine under a name the guard does not know (another alias, an address of its own).
     if (ADMIN_SHARE.test(local)) return verdict('ask', `This ${payload.toolName} call reaches ${p}, a drive's admin share, which may be this machine's and so the developer's ~/.agent-tooling folder; confirm it.`);
     const abs = resolveAsOs(deps.cwd, core.msysToNative(local), deps);
-    // The same path as the file system names it: an 8.3 short name (C:\Users\NATHA~1.LAP), a
+    // The same path as the file system names it: an 8.3 short name (C:\Users\DEVELO~1), a
     // junction or a link reaches the folder under another spelling. A network path is judged as
     // written: realpath on one can wait on the network well past the hook's timeout.
     const real = /^[\\/]{2}/.test(local) ? abs : realPath(abs, deps);
@@ -708,10 +704,6 @@ async function decide(payload, deps) {
   }
   const devFolder = touchesDeveloperFolder(cmd, dialects, deps);
   if (devFolder) return verdict('deny', devFolder);
-  // The state repo's token (once kept in a cloud environment as AGENT_STATE_TOKEN): nothing in the toolkit
-  // uses it any more, so no command needs to name it. Like every rule here, this stops mistakes, not
-  // sabotage (a bare `env` still lists it).
-  if (STATE_TOKEN.test(cmd)) return verdict('deny', STATE_TOKEN_WHY);
   const sub = core.isSubagent(payload);
   const found = [];
   for (const [kind, program] of Object.entries(PROGRAMS)) {
@@ -2274,8 +2266,8 @@ function judgeSsmRun(words, ctx, deps, f) {
   return ctx.host === 'claude' ? askOrHandBack(ctx, why) : verdict('ask', why);
 }
 
-// A `--read` check runs unasked on any target, production included (the developer's yes, 2026-11-11:
-// read-only checks on production are fine), because ssm-run.js itself refuses, before it sends
+// A `--read` check runs unasked on any target, production included (read-only checks on
+// production are fine), because ssm-run.js itself refuses, before it sends
 // anything, every command but its fixed read-only forms (READ_FORMS). So the guard only makes sure that
 // script is what judges it: --read is the first argument of this checkout's synced ssm-run.js (its
 // lock.json hash, as jira.js is bound, so a widened allowlist never runs unasked), the script is the

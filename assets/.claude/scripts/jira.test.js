@@ -182,7 +182,7 @@ const printed = [];
     check(r.code === 1 && r.err.includes('--subtasks') && r.deletes.length === 0, `subtasks without --subtasks: refused, nothing deleted (${r.err})`);
     r = await go(['delete', '--subtasks', 'ZZTEST-2', 'ZZTEST-3'], { stub: stubJira(parent) });
     check(r.code === 0 && r.deletes.length === 1 && r.deletes[0].url.endsWith('/issue/ZZTEST-2?deleteSubtasks=true') && r.out.includes('ZZTEST-3: already deleted with its parent'), `--subtasks: deleted with its subtasks, and a listed subtask is skipped (${r.deletes.map((q) => q.url).join(' | ')})`);
-    // A subtask goes with its parent, so its own reporter counts too (EX-766 GD-1).
+    // A subtask goes with its parent, so its own reporter counts too (GD-1).
     const mixed = { issues: { 'ZZTEST-7': issue('My parent', { subtasks: ['ZZTEST-8'] }), 'ZZTEST-8': issue("A teammate's subtask", { reporter: 'acc-other' }) } };
     r = await go(['delete', '--subtasks', 'ZZTEST-7'], { stub: stubJira(mixed) });
     check(r.code === 1 && r.err.includes('ZZTEST-8 was reported by A teammate') && r.err.includes('--others') && r.out.includes('subtask ZZTEST-8') && r.out.includes("A teammate's subtask") && r.deletes.length === 0, `--subtasks, a subtask someone else reported: refused without --others, the subtask and its reporter printed, nothing deleted (${r.out} | ${r.err})`);
