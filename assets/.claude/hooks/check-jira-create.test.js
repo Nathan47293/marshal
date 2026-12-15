@@ -21,7 +21,7 @@ const check = (cond, msg) => {
   pass++;
 };
 
-const EPICS = [{ key: 'EX-1', name: 'App' }, { key: 'EX-2', name: 'Community' }, { key: 'EX-487', name: 'Architecture' }];
+const EPICS = [{ key: 'EX-1', name: 'Platform' }, { key: 'EX-2', name: 'Payments' }, { key: 'EX-3', name: 'Onboarding' }];
 const cfgWith = (jira) => repoConfig.withDefaults({ schemaVersion: 1, branches: { production: 'main' }, jira });
 const SPRINT = 'customfield_10020';
 const OK = { ok: true, config: cfgWith({ projectKey: 'EX', epics: EPICS, sprintField: SPRINT }) };
@@ -35,9 +35,9 @@ const judge = (over, ctx = {}) => guard.judgeCreate({ ...base, ...over }, { load
 // ---- Epics, assignees and titles ------------------------------------------------------------------
 for (const [label, over, ctx, want, mustSay] of [
   ['a task under a listed epic, assigned, with a plain title', {}, {}, 'allow', ''],
-  ['a story under another listed epic', { issueTypeName: 'Story', parent: 'ex-487' }, {}, 'allow', ''],
+  ['a story under another listed epic', { issueTypeName: 'Story', parent: 'ex-3' }, {}, 'allow', ''],
   ['the parent in additional_fields', { parent: undefined, additional_fields: { parent: { key: 'EX-2' }, [SPRINT]: 42 } }, {}, 'allow', ''],
-  ['a task with no epic is refused, naming the epics', { parent: undefined }, {}, 'deny', 'EX-1 (App), EX-2 (Community), EX-487 (Architecture)'],
+  ['a task with no epic is refused, naming the epics', { parent: undefined }, {}, 'deny', 'EX-1 (Platform), EX-2 (Payments), EX-3 (Onboarding)'],
   ['a task under an issue that is not an epic is refused', { parent: 'EX-12' }, {}, 'deny', 'EX-12 is not one of'],
   ['a bug is a task: it needs its epic too', { issueTypeName: 'Bug', parent: undefined }, {}, 'deny', 'no epic'],
   ['a subtask sits under its task, not an epic', { issueTypeName: 'Subtask', parent: 'EX-12' }, {}, 'allow', ''],
@@ -88,7 +88,7 @@ for (const [label, over, ctx, want, mustSay] of [
   ['a common word in brackets is no name', { summary: 'Reports PDF export (Backend)' }, {}, 'allow', ''],
   ['an acronym in brackets is no name', { summary: 'Reports PDF export (API)' }, {}, 'allow', ''],
   ['a version in brackets is no name', { summary: 'Reports PDF export (v2)' }, {}, 'allow', ''],
-  ["an epic's name in brackets is no name", { summary: 'Invite flow (Community)' }, {}, 'allow', ''],
+  ["an epic's name in brackets is no name", { summary: 'Invite flow (Onboarding)' }, {}, 'allow', ''],
   ['a follow-up in brackets is no name', { summary: 'Reports PDF export (Follow-up)' }, {}, 'allow', ''],
   ['a weekday in brackets is no name', { summary: 'UI mock for the dev meeting (Thursday)' }, {}, 'allow', ''],
   ["a word that is the developer's first name, lowercase, is no name", { summary: 'Grant access to the reports' }, { devName: 'Grant Example' }, 'allow', ''],
@@ -130,7 +130,7 @@ for (const [label, over, ctx, want, mustSay] of [
   check(v.decision === want && v.reason.includes(mustSay), `${label}: expected ${want} mentioning ${JSON.stringify(mustSay)}, got ${JSON.stringify(v)}`);
 }
 check(repoConfig.validate({ schemaVersion: 1, branches: { production: 'main' }, jira: { projectKey: 'EX', epics: EPICS } }).length === 0, 'repo-config: a list of epics validates');
-for (const bad of ['EX-1', [{ key: 'ex-1', name: 'App' }], [{ key: 'EX-1' }], [{ name: 'App' }], ['EX-1']]) {
+for (const bad of ['EX-1', [{ key: 'ex-1', name: 'Platform' }], [{ key: 'EX-1' }], [{ name: 'Platform' }], ['EX-1']]) {
   check(repoConfig.validate({ schemaVersion: 1, branches: { production: 'main' }, jira: { projectKey: 'EX', epics: bad } }).some((p) => p.includes('jira.epics')), `repo-config: jira.epics ${JSON.stringify(bad)} is refused`);
 }
 

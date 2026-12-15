@@ -128,7 +128,7 @@ const NOT_NAMES = new Set(
     'follow-up review analysis investigation migration setup testing tracking reporting qa phase part step admin internal external legacy beta alpha preview experimental hotfix fix bug refactor rework retry again ' +
     'continued pending done wip copy data design infra ops security performance perf mock mockup demo prototype manual automated ' +
     'auto later now today tomorrow weekly daily monthly quarterly monday tuesday wednesday thursday friday saturday sunday january ' +
-    'february march april may june july august september october november december english spanish community app business other ' +
+    'february march april may june july august september october november december english spanish app business other ' +
     'architecture api ui ux client clients sales marketing finance legal support ops'
   ).split(/\s+/),
 );

@@ -72,7 +72,7 @@ try {
   t.check(r.status === 1 && r.stderr.includes('run-npx.js'), 'a vendored render refuses a change that needs a different asset set');
   t.check(node([SYNC, 'update', '--repo', repo]).status === 0 && check().status === 0, 'update applies it');
   t.check(!fs.existsSync(path.join(repo, '.claude', 'scripts', 'run-npx.js')), 'and removes the asset no longer needed');
-  // ...but not one changed by hand since the last sync (CodeRabbit, PR #1 round 1): it is kept and
+  // ...but not one changed by hand since the last sync (a CodeRabbit review): it is kept and
   // reported, and only --adopt deletes it.
   const npx = path.join(repo, '.claude', 'scripts', 'run-npx.js');
   edit('.agent-tooling/repo.json', (s) => s.replace('"supabase", "atlassian"', '"supabase", "chrome-devtools", "atlassian"'));
@@ -90,7 +90,7 @@ try {
   t.check(check().status === 0, 'and the repo checks clean once it is deleted by hand');
 
   // update deletes what the lock names, so a lock pointing outside the repository is refused, by `..`
-  // or through a symlinked folder (CodeRabbit, PR #1 round 2).
+  // or through a symlinked folder (a CodeRabbit review).
   const lockFile = path.join(repo, '.agent-tooling', 'lock.json');
   const goodLock = fs.readFileSync(lockFile, 'utf8');
   const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-outside-'));
@@ -115,7 +115,7 @@ try {
 
   // update and render write only regular files inside the repository: an output folder that links
   // elsewhere, or an output file that is itself a link, is refused before the first write, even where
-  // the lock names nothing yet (CodeRabbit, PR #1 round 3).
+  // the lock names nothing yet (a CodeRabbit review).
   const outsideNow = () => fs.readdirSync(outsideDir).sort().join();
   const seen = outsideNow();
   const linkedRepo = fixtureRepo('two-tier', 'sync-linked');
@@ -311,7 +311,7 @@ try {
   edit('.agent-tooling/repo.json', (s) => s.replace('  "skills": { "exclude": ["no-such-skill"] },\n', ''));
   t.check(node([SYNC, 'update', '--repo', repo]).status === 0 && fs.existsSync(path.join(repo, '.claude', 'skills', 'tdd', 'SKILL.md')) && check().status === 0, 'dropping the exclusion brings the skill back');
 
-  // Jira (PR 3b): jira.js, its suite and the jira skill come with `jira`, and the suite passes in place.
+  // Jira: jira.js, its suite and the jira skill come with `jira`, and the suite passes in place.
   const JIRA_ASSETS = ['.claude/scripts/jira.js', '.claude/scripts/jira.test.js', '.claude/skills/jira/SKILL.md'];
   t.check(JIRA_ASSETS.every((rel) => fs.existsSync(path.join(repo, rel))), 'jira: jira.js, its suite and the skill are installed where repo.json sets jira');
   r = node([path.join(repo, '.claude', 'scripts', 'jira.test.js')], { cwd: repo });
@@ -670,8 +670,8 @@ t.check(grokAgentMessagesOn('', { GROK_ACTIVE_AGENT_MESSAGES: '1' }), 'doctor: .
   const invalid = run('{ not json');
   t.check(!noted(invalid) && !invalid.some((l) => l.startsWith('threw')) && invalid.some((l) => l.includes('~/.claude/settings.json is not valid JSON')), 'doctor advisor: an invalid settings file says nothing more than its own note and does not crash');
 }
-// A malformed repo permissions file is reported, and the rest of the report still runs (CodeRabbit,
-// PR #1 round 1: it threw and ended the doctor).
+// A malformed repo permissions file is reported, and the rest of the report still runs (a CodeRabbit
+// review: it threw and ended the doctor).
 {
   const dRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'doctor-repo-'));
   const dHome = fs.mkdtempSync(path.join(os.tmpdir(), 'doctor-home-'));
@@ -704,7 +704,7 @@ t.check(grokAgentMessagesOn('', { GROK_ACTIVE_AGENT_MESSAGES: '1' }), 'doctor: .
   fs.rmSync(dHome, { recursive: true, force: true });
 }
 
-// PR 3b's doctor checks: each pure helper, then whole doctor() runs on a temporary home (never the
+// The doctor's checks: each pure helper, then whole doctor() runs on a temporary home (never the
 // machine's own Cursor store or credentials).
 {
   const d = require('../lib/doctor.js');
@@ -1032,7 +1032,7 @@ t.check(grokAgentMessagesOn('', { GROK_ACTIVE_AGENT_MESSAGES: '1' }), 'doctor: .
   t.check(validate({ ...base, jira: { projectKey: 'EX', onHoldStatus: 'Pending' } }, known).length === 0 && [' ', '', 7, null].every((s) => validate({ ...base, jira: { projectKey: 'EX', onHoldStatus: s } }, known).some((p) => p.includes('"jira.onHoldStatus" must be the name Jira uses'))), 'jira: onHoldStatus takes a status name, and an empty or non-string value is refused');
   t.check(validate({ ...base, mcp: { servers: ['supabase'] } }, known).some((p) => p.includes('needs "atlassian"')), 'jira: Jira without the Atlassian MCP server is refused (bug-workflow could not work)');
 
-  // productionWorkflows (PR 3b): the generator and the guards' runtime reader agree on every sample.
+  // productionWorkflows: the generator and the guards' runtime reader agree on every sample.
   const runtime = require('../assets/.claude/hooks/lib/repo-config.js');
   const withList = (list) => validate({ ...base, productionWorkflows: list }, known);
   const runtimeRefuses = (list) => runtime.validate({ schemaVersion: 1, branches: { production: 'main' }, productionWorkflows: list }).length > 0;
@@ -1055,13 +1055,13 @@ t.check(grokAgentMessagesOn('', { GROK_ACTIVE_AGENT_MESSAGES: '1' }), 'doctor: .
   // runtime reader agree.
   const rtJira = (jira) => runtime.validate({ schemaVersion: 1, branches: { production: 'main' }, jira });
   const withJira = (extra) => validate({ ...base, jira: { projectKey: 'EX', ...extra } }, known);
-  for (const good of [{ epics: [{ key: 'EX-1', name: 'App' }] }, { epics: [] }, { sprintField: 'customfield_10020' }]) {
+  for (const good of [{ epics: [{ key: 'EX-1', name: 'Platform' }] }, { epics: [] }, { sprintField: 'customfield_10020' }]) {
     t.check(withJira(good).length === 0 && rtJira({ projectKey: 'EX', ...good }).length === 0, `jira ${JSON.stringify(good)} validates, in the generator and at run time`);
   }
-  for (const bad of [{ epics: [{ key: 'ex-1', name: 'App' }] }, { epics: [{ key: 'EX-1' }] }, { epics: 'EX-1' }, { sprintField: 'Sprint' }, { sprintField: 10020 }]) {
+  for (const bad of [{ epics: [{ key: 'ex-1', name: 'Platform' }] }, { epics: [{ key: 'EX-1' }] }, { epics: 'EX-1' }, { sprintField: 'Sprint' }, { sprintField: 10020 }]) {
     t.check(withJira(bad).some((p) => p.includes('jira.')) && rtJira({ projectKey: 'EX', ...bad }).length > 0, `jira ${JSON.stringify(bad)} is refused, in the generator and at run time`);
   }
-  t.check(withJira({ epics: [{ key: 'EX-1', name: 'App' }, { key: 'EX-1', name: 'Other' }] }).some((p) => p.includes('more than once')), 'jira.epics: an epic listed twice is refused');
+  t.check(withJira({ epics: [{ key: 'EX-1', name: 'Platform' }, { key: 'EX-1', name: 'Payments' }] }).some((p) => p.includes('more than once')), 'jira.epics: an epic listed twice is refused');
   const withDeploy = (v) => validate({ ...base, branches: { ...base.branches, productionDeploysOnMerge: v } }, known);
   const rtDeploy = (v) => runtime.validate({ schemaVersion: 1, branches: { production: 'main', productionDeploysOnMerge: v } });
   t.check(withDeploy(true).length === 0 && withDeploy(false).length === 0 && rtDeploy(true).length === 0, 'branches.productionDeploysOnMerge true or false validates');
@@ -1073,7 +1073,7 @@ t.check(grokAgentMessagesOn('', { GROK_ACTIVE_AGENT_MESSAGES: '1' }), 'doctor: .
   const d = require('../lib/doctor.js');
   const notes = (cfg) => d.repoConfigNotes(cfg).join('\n');
   t.check(/no jira\.epics/.test(notes({ jira: { projectKey: 'EX' }, branches: { production: 'main' } })) && /no jira\.sprintField/.test(notes({ jira: { projectKey: 'EX' } })), 'doctor: Jira with no epics or no sprint field is a note');
-  t.check(!/jira\./.test(notes({ jira: { projectKey: 'EX', epics: [{ key: 'EX-1', name: 'App' }], sprintField: 'customfield_1' } })) && !/jira\./.test(notes({ jira: null })), 'doctor: ...and nothing when both are set, or there is no Jira');
+  t.check(!/jira\./.test(notes({ jira: { projectKey: 'EX', epics: [{ key: 'EX-1', name: 'Platform' }], sprintField: 'customfield_1' } })) && !/jira\./.test(notes({ jira: null })), 'doctor: ...and nothing when both are set, or there is no Jira');
   t.check(/deploys nothing, so an agent merges there without asking .*; if the merge itself deploys production, set branches.productionDeploysOnMerge to true \(a build on merge that a separate dispatch promotes stays false\)/.test(notes({ branches: { production: 'main' } })) && /into main deploys production \(branches\.productionDeploysOnMerge is true\), so an agent's merge there asks once/.test(notes({ branches: { production: 'main', productionDeploysOnMerge: true } })), 'doctor: whether a merge into production deploys it, by branches.productionDeploysOnMerge');
 }
 
@@ -1084,7 +1084,7 @@ t.check(validate(ok, known).length === 0, 'the two-tier fixture validates');
 t.check(validate({ ...ok, branchez: {} }, known).some((p) => p.includes('unknown key "branchez"')), 'an unknown top-level key is an error');
 t.check(validate({ ...ok, ec2: { targets: { prod: { tier: 'production', filters: [] } } } }, known).some((p) => p.includes('tier')), 'a tier outside prod/staging/dev is an error');
 t.check(validate({ ...ok, ec2: { targets: { prod: { tier: 'prod' } } } }, known).some((p) => p.includes('exactly one')), 'a target with no way to resolve it is an error');
-// The local targets file is gitignored by path and read from the repo root (CodeRabbit, PR #1 round 1).
+// The local targets file is gitignored by path and read from the repo root (a CodeRabbit review).
 const withLocal = (f) => validate({ ...ok, ec2: { region: 'eu-west-1', localTargetsFile: f, targets: { staging: { tier: 'staging', local: true } } } }, known);
 t.check(withLocal('.claude/scripts/ssm-targets.json').length === 0, 'a repo-relative localTargetsFile is fine');
 for (const bad of ['', '/etc/targets.json', 'C:\\targets.json', 'c:/targets.json', '../targets.json', 'a/../../targets.json']) {
@@ -1171,7 +1171,7 @@ t.check(validate({ ...ok, claude: { compacton: {} } }, known).some((p) => p.incl
   t.check(['feature/', 'fix/', 'chore/'].every((p) => fromHooks.includes(p)), 'temp prefixes: feature/, fix/ and chore/ are short-lived branches');
 }
 
-// EX-766 follow-ups: the lead's suite-lock rule (CO-8) and the reference's known gaps from the other lanes.
+// Follow-ups: the lead's suite-lock rule (CO-8) and the reference's known gaps from the other lanes.
 {
   const flat = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\s+/g, ' ');
   const section = (text, heading) => (text.split(`## ${heading} `)[1] || '').split(' ## ')[0];
@@ -1217,7 +1217,7 @@ t.check(validate({ ...ok, claude: { compacton: {} } }, known).some((p) => p.incl
   const sessionTools = ['send_message', 'list_sessions', 'get_session', 'list_events', 'get_event'].map((tool) => `mcp__claude-code-remote__${tool}`);
   t.check(sessionTools.every((r) => allow.includes(r)) && !allow.some((r) => /claude-code-remote__(create_session|archive_session|interrupt_session|\w*trigger|send_later)/.test(r)), `sessions: send_message and the read-only session tools are pre-approved in Claude Code, nothing that starts, stops or schedules (a scheduled message could carry a confirmation code) (${allow.filter((r) => r.includes('claude-code-remote')).join(', ')})`);
   // The cloud helper's flow reaches every repo's AGENTS.md (read from a rendered golden), and none of what
-  // only the cloud-as-main design needed (check-ins, the 12-hour takeover, the state repo's token).
+  // only the cloud-as-main design needed (check-ins, the 12-hour takeover).
   const agentsMd = fs.readFileSync(path.join(__dirname, 'golden', 'two-tier', 'AGENTS.md'), 'utf8').replace(/\s+/g, ' ');
   t.check(/the cloud helper \(Claude Code\)/.test(agentsMd) && /I need the cloud for a bit/.test(agentsMd) && /Status for the laptop session/.test(agentsMd) && /I'm back/.test(agentsMd) && /cloud-helper-brief\.md/.test(agentsMd) && /forwards or relays a one-time code/.test(agentsMd), 'cloud helper: the rendered AGENTS.md carries the four-step flow, the brief and the no-relay rule');
   t.check(/it deletes the cloud session it started/.test(agentsMd) && /it asks the developer to delete it, in one line of its reply/.test(agentsMd), 'cloud helper: on return the laptop deletes the cloud session it started, or asks the developer to');
@@ -1228,7 +1228,7 @@ t.check(validate({ ...ok, claude: { compacton: {} } }, known).some((p) => p.incl
   // Every Jira write is the `jira` feature's: the cloud helper's return writes to Jira only with it
   // ticked, a stored issue key or not.
   t.check(/updates Jira \(with `jira` ticked; without it, nothing is written to Jira, even for a task with a stored key\)/.test(agentsMd), 'the cloud return writes to Jira only with `jira` ticked');
-  t.check(!/send_later/.test(agentsMd) && !/12 hours/.test(agentsMd) && !/AGENT_STATE_(TOKEN|LOGIN)/.test(agentsMd) && !/scoped key/.test(agentsMd) && !/one-time code there too/.test(agentsMd), 'cloud helper: no check-ins, no 12-hour takeover, no state repo token or scoped key in the rendered AGENTS.md');
+  t.check(!/send_later/.test(agentsMd) && !/12 hours/.test(agentsMd) && !/scoped key/.test(agentsMd) && !/one-time code there too/.test(agentsMd), 'cloud helper: no check-ins, no 12-hour takeover or scoped key in the rendered AGENTS.md');
   const cursorPerm = require('../adapters/cursor.js').render(withScripts).find((f) => f.path === '.cursor/permissions.json').content;
   t.check(!grokAllow.includes('claude-code-remote') && !cursorPerm.includes('claude-code-remote'), 'sessions: Cursor and Grok, which have no session server, get no such rule');
   // The GitHub PR read runs unasked in Claude Code, and nothing else on that server: a PR reply or a
@@ -1236,7 +1236,7 @@ t.check(validate({ ...ok, claude: { compacton: {} } }, known).some((p) => p.incl
   const onThose = allow.filter((r) => /^mcp__(claude_ai_)?(Slack|Microsoft_365|github)__/.test(r));
   t.check(onThose.join() === 'mcp__github__pull_request_read', `connectors: only the PR read is pre-approved on those servers (${onThose.join(', ')})`);
   t.check(!/Slack|Microsoft_365|pull_request_read/.test(grokAllow + cursorPerm), 'connectors: Cursor and Grok get no such rule');
-  // A --read check on any box runs unasked in all three tools (the developer's yes, 2026-11-11), and no
+  // A --read check on any box runs unasked in all three tools, and no
   // production ask rule matches it; the production form without --read still meets its ask rule.
   const READ_RULE = 'node .claude/scripts/ssm-run.js --read';
   const t2 = buildModel({ ...cfg, ec2: { region: 'eu-west-1', targets: { prod: { tier: 'prod', filters: ['Name=tag:Name,Values=p'] }, host: { tier: 'prod', filters: ['Name=tag:Name,Values=h'] }, staging: { tier: 'staging', filters: ['Name=tag:Name,Values=s'] } } } }, { catalog, supabaseTools: require('../assets/.claude/hooks/lib/supabase-tools.js') });

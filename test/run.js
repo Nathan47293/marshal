@@ -21,7 +21,7 @@ let failed = 0;
 for (const [file] of runs) {
   const t0 = Date.now();
   // 50 minutes a file (CI runs the mutation suite in parts): the mutation suite reruns a guard's whole suite per case, and on Windows CI
-  // runners that passed the old 10 once PR 3 grew it to 259 cases.
+  // runners that passed the old 10 once it grew to 259 cases.
   const r = spawnSync(process.execPath, [file], { cwd: root, encoding: 'utf8', timeout: 3000000, env: SUITE_ENV });
   const ok = r.status === 0;
   if (!ok) failed++;

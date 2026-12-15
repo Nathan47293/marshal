@@ -4,7 +4,7 @@
   "tools": ["claude", "cursor", "grok"],
   "branches": { "production": "main", "integration": "Dev" },
   "ci": { "requiredChecks": ["ci"] },
-  "jira": { "projectKey": "EX", "bugIssueType": "Bug", "epics": [{ "key": "EX-1", "name": "App" }, { "key": "EX-2", "name": "Other" }] },
+  "jira": { "projectKey": "EX", "bugIssueType": "Bug", "epics": [{ "key": "EX-1", "name": "Platform" }, { "key": "EX-2", "name": "Payments" }] },
   "mcp": { "servers": ["supabase", "chrome-devtools", "atlassian"] },
   "ec2": {
     "region": "eu-west-1",

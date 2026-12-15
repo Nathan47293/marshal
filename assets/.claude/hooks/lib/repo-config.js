@@ -102,7 +102,7 @@ function validate(cfg) {
   // The Jira create guard places every task under one of these; a malformed list must not read as "none".
   const epics = cfg.jira && isPlainObject(cfg.jira) ? cfg.jira.epics : undefined;
   if (epics !== undefined && (!Array.isArray(epics) || epics.some((e) => !isPlainObject(e) || typeof e.key !== 'string' || !JIRA_ISSUE_KEY.test(e.key) || typeof e.name !== 'string'))) {
-    problems.push('"jira.epics" must list { "key": "ABC-1", "name": "App" } entries');
+    problems.push('"jira.epics" must list { "key": "ABC-1", "name": "Platform" } entries');
   }
   const sf = cfg.jira && isPlainObject(cfg.jira) ? cfg.jira.sprintField : undefined;
   if (sf !== undefined && (typeof sf !== 'string' || !SPRINT_FIELD.test(sf))) problems.push('"jira.sprintField" must be a custom field id such as "customfield_10020"');
