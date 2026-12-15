@@ -577,7 +577,7 @@ const table = [
   ['ec2: Claude Code, staging target fine', 'node .claude/scripts/ssm-run.js staging "uptime"', {}, 'allow', ''],
   ['ec2: Claude Code, a target only a worktree knows asks', 'node .claude/scripts/ssm-run.js worker "uptime"', {}, 'ask', 'production box'],
   ['ec2: Claude Code, a path spelled another way asks', 'node ./.claude/scripts/ssm-run.js prod "uptime"', {}, 'ask', 'production box'],
-  ['ec2: Claude Code, a backslash path asks', 'node .claude\scripts\ssm-run.js worker "uptime"', {}, 'ask', 'production box'],
+  ['ec2: Claude Code, a backslash path asks', String.raw`node .claude\scripts\ssm-run.js worker "uptime"`, {}, 'ask', 'production box'],
   ['ec2: Grok leaves it to its permission list', 'node .claude/scripts/ssm-run.js prod "uptime"', { host: 'grok' }, 'allow', ''],
   // A --read check runs unasked on any target: the synced script's own
   // allowlist judges it. Everything else about ssm-run.js asks as before, and a compound line cannot
