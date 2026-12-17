@@ -18,7 +18,7 @@ into each repo, and checked on every pull request so no copy drifts.
 3. Put a copy of Marshal on your computer, next to your other repos:
 
    ```
-   git clone https://github.com/dalatea-ai/marshal.git
+   git clone https://github.com/Nathan47293/marshal.git
    ```
 
    Below, `<marshal>` means the path of that folder, for example `C:\src\marshal` or

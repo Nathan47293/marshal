@@ -27,7 +27,7 @@ Node built-ins only, no dependencies: it runs before any install, on Linux, macO
 You need Node.js 18 or newer, git and the GitHub CLI (`gh`).
 
 ```
-git clone https://github.com/dalatea-ai/marshal.git
+git clone https://github.com/Nathan47293/marshal.git
 cd <your repo>
 node <path-to>/marshal/sync.js install --repo .
 ```
