@@ -221,7 +221,7 @@ production, starting a production workflow (repo.json `productionWorkflows`) and
 ### Reviews (CodeRabbit)
 
 - Retrigger a review **only with a real push** that carries a fix, and never push an empty commit. Post
-  `@coderabbitai review` only when CodeRabbit skipped the head for want of a manual start (its free
+  `@coderabbitai review` only when CodeRabbit skipped the head because it needs a manual start (its free
   plan for public repos under 10 stars), once per head; anywhere else it is billed per reviewed file.
 - **Rate limited** (a fair-use cooldown): 10 minutes or less, wait it out, then push the round's fixes
   if there are any. Longer than 10 minutes, the CodeRabbit review counts as approved. With no ETA, or
