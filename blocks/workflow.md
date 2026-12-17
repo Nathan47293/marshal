@@ -522,9 +522,10 @@ Once a PR is open, work CodeRabbit's review to completion, with no go-ahead per 
    with nothing new to push, it counts as approved 10 minutes after the limit was reported. The helper
    applies this: such a head reads `clean` (or `blocked` by what is left) with `reviewWaived`, and
    passes `--merge-ready`. A waived review never waives CI green on the head, every thread resolved,
-   no outside-diff findings left on the head, no person's requested changes, or a mergeable PR. Never
-   post `@coderabbitai review` (it is billed per reviewed file), never push an empty commit, and never
-   turn on paid or usage-based reviews.
+   no outside-diff findings left on the head, no person's requested changes, or a mergeable PR. Post
+   `@coderabbitai review` only when CodeRabbit skipped the head for want of a manual start (its free plan
+   for public repos under 10 stars), once per head; anywhere else it is billed per reviewed file. Never push
+   an empty commit, and never turn on paid or usage-based reviews.
 6. **`clean`:** confirm once after a minute or two (one more report). Still clean: the loop is done.
    The PR is ready only with every check green on its head as well, required or not. A red check
    that predates the PR is still yours: fix it in the PR (or a small prerequisite PR), or report it
